@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrukcja uruchomienia</title>
+<style>
+body{margin:0;background:#fff;color:#1f1a14;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 18px 60px}
+h1{font:600 40px/1.1 Georgia,serif;color:#a87d35;margin:0 0 6px}h2{font:600 26px/1.2 Georgia,serif;margin:36px 0 10px;border-top:1px solid #eee2c8;padding-top:22px}
+code,pre{background:#fbf7ee;border:1px solid #eee2c8;border-radius:6px;padding:1px 5px;font-size:14px}pre{padding:12px;overflow-x:auto}
+.box{background:#fbf7ee;border:1px solid #eee2c8;border-radius:12px;padding:12px 16px;margin:14px 0}.warn{background:#fdf3e1;border-color:#f0d9a8}
+li{margin:6px 0}small{color:#8c7b62}
+</style></head><body><main>
+<h1>Karty klientek — uruchomienie</h1>
+<p>Aplikacja dla stylistek z kontami, wspólną bazą w chmurze i panelem założyciela. Każda stylistka widzi tylko swój salon. Ty jako założyciel widzisz wszystkie salony, zakładasz kody zaproszeń i blokujesz konta bez abonamentu.</p>
+<div class="box"><b>Co jest w paczce</b><br><code>app/</code> — strona aplikacji (wgrywasz ją na hosting)<br><code>supabase/schema.sql</code> — baza danych z zabezpieczeniami (uruchamiasz raz)<br>Czas: ok. 40 minut. Koszt na start: 0 zł.</div>
+
+<h2>1. Załóż bazę w Supabase</h2>
+<ol>
+<li>Wejdź na <b>supabase.com</b> → <i>Start your project</i> → zaloguj się (np. kontem Google).</li>
+<li><i>New project</i>. Nazwa: np. <code>karty-klientek</code>. Wymyśl i zapisz hasło bazy. <b>Region: Central EU (Frankfurt)</b> — dane zostają w UE.</li>
+<li>Poczekaj 1–2 minuty, aż projekt się utworzy.</li>
+</ol>
+
+<h2>2. Wgraj strukturę bazy</h2>
+<ol>
+<li>W menu po lewej: <b>SQL Editor</b> → <i>New query</i>.</li>
+<li>Otwórz plik <code>supabase/schema.sql</code> w Notatniku, skopiuj całość, wklej i kliknij <b>Run</b>.</li>
+<li>Powinno pojawić się <i>Success</i>. Komunikaty „does not exist, skipping” są normalne.</li>
+</ol>
+
+<h2>3. Połącz aplikację z bazą</h2>
+<ol>
+<li>W Supabase: <b>Project Settings</b> → <b>API</b> (lub <i>Data API</i> / <i>API Keys</i>).</li>
+<li>Skopiuj <b>Project URL</b> i klucz <b>anon public</b> (albo <i>publishable</i>, zaczyna się od <code>sb_publishable_</code>).</li>
+<li>Otwórz <code>app/config.js</code> w Notatniku i wklej obie wartości w miejsce <code>TWOJ-…</code>. Zapisz.</li>
+</ol>
+<div class="box warn">Nigdy nie wklejaj klucza <b>service_role</b> / <b>secret</b> — daje pełny dostęp do wszystkich danych z pominięciem zabezpieczeń.</div>
+
+<h2>4. Ustaw logowanie</h2>
+<ol>
+<li><b>Authentication</b> → <b>Sign In / Providers</b> → <b>Email</b>: włączone.</li>
+<li>Na start wyłącz <b>Confirm email</b>. Wbudowana poczta Supabase wysyła wiadomości tylko do członków Twojego zespołu w Supabase i ma bardzo niski limit, więc stylistki nie dostałyby e-maili z potwierdzeniem. Zakładanie salonów i tak chronią kody zaproszeń.</li>
+<li>Gdy będziesz gotowy na reset haseł przez e-mail, podłącz własną pocztę: <b>Authentication → Emails → SMTP Settings</b> (np. darmowe konto Brevo) i wtedy możesz włączyć <i>Confirm email</i>.</li>
+</ol>
+
+<h2>5. Postaw stronę w internecie</h2>
+<ol>
+<li>Wejdź na <b>app.netlify.com</b> i załóż darmowe konto.</li>
+<li><i>Add new site</i> → <i>Deploy manually</i> → przeciągnij <b>cały folder <code>app</code></b> (z uzupełnionym <code>config.js</code>).</li>
+<li>Dostaniesz adres typu <code>https://nazwa.netlify.app</code>. W <i>Site configuration → Change site name</i> możesz go zmienić, później też podpiąć własną domenę.</li>
+<li>Wróć do Supabase: <b>Authentication → URL Configuration</b>. W <i>Site URL</i> wpisz adres strony, w <i>Redirect URLs</i> dodaj ten sam adres.</li>
+</ol>
+<p><small>Każdą nową wersję aplikacji wgrywasz tak samo: Netlify → Deploys → przeciągnij folder.</small></p>
+
+<h2>6. Zostań założycielem</h2>
+<ol>
+<li>Otwórz swoją stronę → <i>Załóż konto</i> → zaloguj się. Zobaczysz ekran „Załóż swój salon” — na razie go zostaw.</li>
+<li>W Supabase → SQL Editor uruchom (ze swoim e-mailem):
+<pre>insert into public.admins (user_id)
+select id from auth.users where email = 'twoj@email.pl';</pre></li>
+<li>Odśwież stronę. Pojawi się zakładka <b>Założyciel</b>. Wygeneruj tam kod dla siebie i kliknij <i>Załóż swój salon</i>, jeśli też pracujesz z klientkami.</li>
+</ol>
+
+<h2>7. Zapraszanie stylistek</h2>
+<ol>
+<li>Założyciel → wpisz, dla kogo jest kod → <b>+ Nowy kod</b>. Link skopiuje się sam.</li>
+<li>Wyślij link stylistce. Ona zakłada konto, wpisuje nazwę salonu i od razu pracuje na własnej, oddzielnej bazie.</li>
+<li>W tabeli salonów widzisz liczbę klientek, ankiet i wizyt, datę ostatniej zmiany i abonament. Odznaczenie <i>Aktywny</i> lub minięcie daty <i>Abonament do</i> przełącza salon w tryb tylko do odczytu.</li>
+</ol>
+
+<h2>8. Koszty i limity</h2>
+<ul>
+<li><b>Supabase Free</b>: 500 MB bazy, 50 000 aktywnych użytkowników miesięcznie, 2 projekty. Darmowy projekt zostaje uśpiony po tygodniu bez aktywności — przy codziennej pracy salonów to nie wystąpi, a uśpiony projekt przywracasz jednym kliknięciem.</li>
+<li>Gdy zaczniesz sprzedawać: <b>Supabase Pro</b> (od 25 USD/mies.) — bez usypiania, codzienne kopie zapasowe i 8 GB miejsca.</li>
+<li>Jedna ankieta z podpisem to ok. 30–40 KB, więc 500 MB wystarczy na około 10 000 ankiet.</li>
+<li><b>Netlify</b>: darmowy plan wystarcza na start.</li>
+</ul>
+
+<h2>9. RODO — ważne przy sprzedaży</h2>
+<p>Ankiety zawierają dane o zdrowiu, czyli dane szczególnej kategorii.</p>
+<ul>
+<li>Każda stylistka jest administratorem danych swoich klientek, a Ty jako dostawca aplikacji jesteś podmiotem przetwarzającym. Z każdą stylistką zawrzyj <b>umowę powierzenia przetwarzania danych</b>.</li>
+<li>Supabase jest Twoim podwykonawcą — zaakceptuj jego umowę DPA w ustawieniach organizacji i wybierz region UE (krok 1).</li>
+<li>Dane salonów otwieraj tylko na prośbę stylistki, w celu pomocy.</li>
+<li>Przygotuj regulamin i politykę prywatności aplikacji.</li>
+</ul>
+<p><small>To nie jest porada prawna — przed sprzedażą skonsultuj umowy z prawnikiem od RODO.</small></p>
+
+<h2>Na telefonie</h2><p>Otwórz adres aplikacji w Safari (iPhone) lub Chrome (Android) i wybierz <b>Udostępnij → Do ekranu początkowego</b> (Android: <b>Zainstaluj aplikację</b>). Pojawi się ikona i aplikacja otworzy się na pełnym ekranie, jak zwykła aplikacja.</p>
+<h2>Jak to jest zabezpieczone</h2>
+<p>Zasady dostępu działają w samej bazie (Row Level Security), a nie tylko w wyglądzie strony. Nawet ktoś, kto zna adres bazy i klucz publiczny, nie odczyta cudzego salonu. Przetestowałem to: stylistka nie widzi ani nie zmieni danych innego salonu, nie utworzy kodu zaproszenia, nie użyje jednego kodu dwa razy i nie odblokuje sobie konta.</p>
+</main></body></html>

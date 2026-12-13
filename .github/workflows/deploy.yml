@@ -1,0 +1,59 @@
+name: Publikacja aplikacji
+
+# Każda zmiana wrzucona na gałąź main jest sprawdzana i automatycznie publikowana.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Konfiguracja Supabase (z ustawień repozytorium)
+        env:
+          SB_URL: ${{ vars.SUPABASE_URL }}
+          SB_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SB_URL" ] && [ -n "$SB_KEY" ]; then
+            printf "window.KK_CONFIG = {\n  url: '%s',\n  key: '%s'\n};\n" "$SB_URL" "$SB_KEY" > app/config.js
+            echo "config.js wygenerowany z ustawień repozytorium"
+          else
+            echo "::warning::Brak zmiennych SUPABASE_URL i SUPABASE_ANON_KEY – używam app/config.js z repozytorium"
+          fi
+
+      - name: Numer wersji (wymusza aktualizację u użytkowniczek)
+        run: sed -i "s/__BUILD__/${GITHUB_SHA::8}-${GITHUB_RUN_NUMBER}/" app/sw.js
+
+      - name: Kontrola jakości
+        run: node scripts/check.mjs app
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

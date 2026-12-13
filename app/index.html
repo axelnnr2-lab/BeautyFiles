@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121212">
+<meta name="description" content="Beauty Files by mbvbeautyy – karty klientek, ankiety przedzabiegowe, terminarz, zdjęcia przed i po oraz SMS dla stylistek rzęs i brwi.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beauty Files">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fur.webp" as="image" type="image/webp">
+<title>Beauty Files by mbvbeautyy</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--pan:#ffffff;--ink:#1f1a14;--mut:#8a6f73;--line:#EBDCDD;--top:#ffffff;--acc:#A35F6B;--stop:#b3262d;--stopbg:#fbecea;--warn:#9a5a00;--warnbg:#FCEEF0;--soft:#FBF3F3;--gold:#E9BEC5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+@keyframes shine{to{background-position:-250% 0}}
+.gold,button.acc,.plus,.av{background:var(--gold);color:#3a1f24!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;background:var(--soft)}
+button.pri{background:var(--ink);color:var(--bg)}button.ghost{background:none;border:1px solid var(--line)}
+button.del{background:none;color:var(--stop);border:1px solid var(--line)}
+input,select,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--pan);padding:10px 12px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+.b{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.b.stop{background:var(--stopbg);color:var(--stop)}.b.warn{background:var(--warnbg);color:var(--warn)}.b.ok{background:var(--soft);color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--top);padding:18px max(4vw,16px) 20px;position:relative;border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold)}
+.top .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:8px 24px;align-items:center}
+.top h1{font-size:clamp(40px,6vw,60px);background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:6px 0 14px;color:var(--mut);font-size:15px}
+.top .tools{display:flex;gap:10px;flex-wrap:wrap}
+.top input{flex:1 1 220px;max-width:380px}
+.art{width:100%;height:auto;display:block}
+@media(max-width:700px){.top .in{grid-template-columns:minmax(0,1fr)}.art{max-width:340px;margin:auto;order:-1}}
+/* animacje */
+.art .hr{stroke-dasharray:1;stroke-dashoffset:1;animation:hr 1.3s ease-out forwards}
+@keyframes hr{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.art .hr{stroke-dashoffset:0}}
+#note{background:var(--warnbg);color:var(--warn);font-size:14px;padding:8px max(4vw,16px);text-align:center}
+</style>
+<header class="top"><div class="in">
+  <div><div class="who" id="who"><span id="whoT"></span><button class="ghost" id="logout">Wyloguj</button></div><h1 class="wm">Beauty <i>Files</i></h1><span class="serial" id="serial"></span><p class="by">Karty klientek · by mbvbeautyy</p><div class="wave" aria-hidden="true"></div><p id="stats">Kartoteka, ankiety przedzabiegowe i historia zabiegów</p>
+  <nav class="nav" id="nav"><button data-pg="k" class="on">Klientki</button><button data-pg="t">Terminarz</button><button data-pg="s">SMS <span id="smsN" class="cnt" hidden></span></button><button data-pg="a" id="navA" hidden>Założyciel</button></nav>
+  <div class="tools"><input id="q" type="search" placeholder="Szukaj: imię, nazwisko, telefon" aria-label="Szukaj klientki"><button class="acc" id="addC">+ Nowa klientka</button></div></div>
+  
+</div></header>
+<div id="note" hidden></div>
+
+<style>
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;padding:20px max(2vw,16px) 40px}
+#list{background:var(--pan);border:1px solid var(--line);box-shadow:0 14px 40px rgb(163 95 107/.08);border-radius:18px;padding:8px;align-self:start;max-height:calc(100vh - 150px);overflow:auto;position:sticky;top:12px}
+.it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border-radius:14px;padding:10px;min-height:64px;font-weight:400}
+.it:hover{background:var(--soft)}.it.on{background:var(--soft);box-shadow:inset 3px 0 0 #D9A8B0}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.it b{display:block;font-weight:700}.it small{color:var(--mut);font-size:13px}
+.dot{margin-left:auto;flex:none;width:10px;height:10px;border-radius:50%}
+.dot.stop{background:var(--stop)}.dot.warn{background:var(--warn)}
+.empty{padding:28px 16px;text-align:center;color:var(--mut)}
+#card{min-height:60vh}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#list{position:static;max-height:none}body.sc #list{display:none}body:not(.sc) #card{display:none}}
+</style>
+<main>
+  <aside id="list"><div class="empty" id="load">Ładowanie kartoteki…</div></aside>
+  <section id="card"></section>
+</main>
+<section id="pg2" hidden></section>
+
+<style>
+.pane{background:var(--pan);border:1px solid var(--line);box-shadow:0 14px 40px rgb(163 95 107/.08);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.hello{display:grid;place-items:center;text-align:center;gap:14px;padding:48px 20px}
+.hello svg{width:min(320px,80%);height:auto}
+.hello h2{font-size:32px}.hello p{color:var(--mut);max-width:42ch;margin:0}
+.ch{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:start;margin-bottom:20px}
+.ch h2{font-size:clamp(30px,4vw,44px)}.ch .meta{color:var(--mut);margin-top:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.back{display:none}@media(max-width:860px){.back{display:inline-flex;align-items:center;margin-bottom:12px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:24px}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h3{font-family:Manrope,sans-serif;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.box dl{margin:0;display:grid;grid-template-columns:minmax(0,max-content) minmax(min-content,1fr);gap:4px 12px}.box dt{color:var(--mut);overflow-wrap:break-word}.box dd{margin:0}.box dd.mail{overflow-wrap:anywhere}
+.box.alert{border-color:var(--stop);background:var(--stopbg)}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 12px;flex-wrap:wrap}
+.sh h3{font-size:28px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl button{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--soft);border-radius:14px;padding:12px 16px;min-height:60px;font-weight:400}
+.tl .d{font-weight:700}.tl .fl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:520px){.tl button{grid-template-columns:minmax(0,1fr)}.tl .fl{justify-content:flex-start}}
+.plus{width:56px;height:56px;padding:0;font-size:30px;line-height:1}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 20px;overflow-x:auto}
+.tabs button{border-radius:12px 12px 0 0;background:none;font-weight:600;color:var(--mut)}
+.tabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 #D9A8B0}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.maps button{display:grid;gap:2px;border-radius:14px;padding:8px 8px 10px;background:var(--soft);border:2px solid transparent;font-weight:600;font-size:14px}
+.maps button.on{border-color:#D9A8B0;background:var(--pan)}
+.maps svg{width:100%;height:auto}
+.big{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:12px}
+.big svg{width:100%;height:auto;display:block}
+.zones{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:20px}
+.zones label{display:grid;gap:2px;font-size:13px;color:var(--mut);text-align:center}
+.zones select{padding:8px 2px;text-align:center}
+@media(max-width:560px){.zones{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.pills button{min-height:40px;padding:0 14px;background:var(--soft);border:1px solid var(--line);font-weight:600}
+.pills button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{font-weight:700;font-size:14px;margin:0}
+.nav{display:flex;gap:4px;margin:0 0 14px;flex-wrap:wrap}
+.nav button{background:none;border:1px solid var(--line);font-weight:600;min-height:40px}
+.nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:#3a1f24;font-size:12px;margin-left:4px;padding:0 6px}
+#pg2{max-width:1240px;margin:auto;padding:20px max(2vw,16px) 40px}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tbar h2{font-size:clamp(30px,4vw,42px)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}.seg button{min-height:44px;background:none;font-weight:600}.seg button.on{background:var(--soft);box-shadow:inset 0 0 0 1px #EBC3C9}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:8px;min-height:180px;display:flex;flex-direction:column;gap:6px}
+.day.now{border-color:#D9A8B0;box-shadow:0 0 0 1px #D9A8B0}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px;color:var(--mut)}.dh b{color:var(--ink)}
+.dadd{min-height:44px;width:44px;padding:0;background:none;border:1px solid var(--line);font-size:18px;line-height:1}
+.ap{display:grid;gap:1px;text-align:left;width:100%;border-radius:10px;background:var(--soft);border-left:4px solid;padding:8px 10px;min-height:44px;font-weight:400;font-size:14px}
+.ap .t{font-weight:700;font-size:13px}.ap small{color:var(--mut);font-size:13px}.ap.odw{opacity:.5;text-decoration:line-through}.ap.done{background:#F8EEEE}
+.free{color:var(--mut);font-size:13px;margin:4px 2px}
+@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0}}
+.grp h4{margin:18px 0 8px;font-family:"Bodoni Moda",serif;font-size:22px}
+.grp .ap{margin-bottom:6px;grid-template-columns:110px minmax(0,1fr) auto;align-items:center}
+@media(max-width:560px){.grp .ap{grid-template-columns:minmax(0,1fr)}}
+.sms{display:grid;gap:10px;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.sms textarea{min-height:96px;font-size:15px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:#3a1f24}
+.info{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:18px}
+.auth{position:fixed;inset:0;background:#fff;z-index:60;overflow:auto;display:grid;place-items:center;padding:24px 16px}
+.acard{width:min(440px,100%);display:grid;gap:12px}
+.acard h1{font:500 56px/1 "Bodoni Moda",serif;letter-spacing:.07em;color:var(--ink);text-align:center}
+.auth{background:var(--fur) center/cover no-repeat}.auth::before{content:"";position:fixed;left:0;right:0;top:0;height:0;background:var(--fur) center/cover no-repeat;border-bottom:1px solid #D9A8B0}
+.acard .sub{text-align:center;color:var(--mut);margin:-6px 0 8px}
+.acard form{display:grid;gap:10px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 40px rgb(166 124 58/.1);border-radius:18px;padding:22px}
+.acard h2{font-size:28px}.acard .lnk{background:none;min-height:40px;padding:0;color:var(--acc);font-weight:600;text-align:left}
+.amsg{font-size:15px;border-radius:12px;padding:10px 12px}.amsg.err{background:var(--stopbg);color:var(--stop)}.amsg.ok{background:var(--soft)}
+.who{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px;color:var(--mut);font-size:14px}.who button{min-height:44px;padding:0 16px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:22px}
+.kpi div{border:1px solid var(--line);border-radius:14px;padding:12px 16px}.kpi b{display:block;font-family:"Bodoni Moda",serif;font-size:40px;line-height:1}.kpi span{color:var(--mut);font-size:14px}
+table.t{width:100%;border-collapse:collapse;font-size:15px;min-width:880px}.t th,.t td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:middle}.t th{font-size:13px;color:var(--mut);font-weight:700}
+.t input[type=date]{min-height:40px;padding:6px 8px;width:150px}.t input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:#A35F6B}
+#note button{min-height:44px;margin-left:8px;background:#fff;border:1px solid var(--line)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){table.t{min-width:0!important}.t thead{display:none}.t,.t tbody,.t tr,.t td{display:block;width:100%}.t tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}.t td{border:0;padding:4px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:32px}.t td::before{content:attr(data-l);color:var(--mut);font-size:13px;font-weight:700}.t td:first-child{font-size:17px}.t td:first-child::before{content:none}.t td:empty{display:none}}
+.tabs button{white-space:nowrap;flex:none}
+.sms textarea{font-size:16px}
+@media (pointer:coarse),(any-pointer:coarse){.seg button,.dadd,.ap{min-height:44px}.dadd{width:44px}}
+@media(max-width:700px){
+ .top{padding:12px 16px 14px}.top h1{font-size:34px}.top p{margin:4px 0 10px;font-size:14px}
+ .art{max-width:200px!important}body.sc .top .art,body.pg .top .art{display:none}
+ .nav{margin-bottom:10px;gap:6px}.nav button{padding:0 14px}
+ .top .tools{flex-wrap:nowrap}.top input{min-width:0;flex:1 1 auto}
+ .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.nav::-webkit-scrollbar{display:none}.nav button{flex:none}
+ .tabs button{flex:1 1 auto;padding:0 8px;font-size:15px}
+ .maps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:6px;margin-inline:-16px;padding-inline:16px}.maps button{flex:0 0 132px;scroll-snap-align:start}#addC{white-space:nowrap;padding:0 14px;flex:none}
+ main,#pg2{padding:12px 12px 32px}.pane{padding:16px;border-radius:16px}
+ .dlg{padding:18px;border-radius:18px}.dlg h2{font-size:26px}
+ .ch h2{font-size:30px}.sh h3,.tbar h2{font-size:26px}
+ .seg button,.dadd{min-height:44px}.dadd{width:44px}
+ .day{padding:8px 10px}.day .free{display:none}.day:not(:has(.ap)) .dh{margin:0}
+ .fh{padding:10px 16px}.fb{padding:14px 12px 48px}.sec{padding:14px}
+ .toast{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px);text-align:center}
+}
+.prof h4{margin:16px 0 8px;font-family:"Bodoni Moda",serif;font-size:22px}
+.ans{display:grid;gap:4px;margin:0 0 18px}
+.ans h4{margin:14px 0 6px;font-size:15px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 10px;border-radius:10px}
+.ar:nth-child(even){background:var(--soft)}.ar.stop{background:var(--stopbg)}.ar.warn{background:var(--warnbg)}
+.ar em{display:block;font-style:normal;color:var(--mut);font-size:14px}.ar strong{text-align:right}
+.sig{max-width:340px;background:#fff;border:1px solid var(--line);border-radius:12px;display:block}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(20 10 8/.55);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg{background:var(--pan);border-radius:20px;padding:24px;width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto}
+.dlg h2{font-size:30px;margin-bottom:16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:10px 0}.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--acc)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.svc button{border-radius:16px;min-height:110px;padding:16px;text-align:left;color:#fff;display:grid;align-content:end;gap:4px}
+.svc b{font-family:"Bodoni Moda",serif;font-weight:600;font-size:26px;line-height:1.1}.svc small{font-weight:400;opacity:.9}
+#fill{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto}
+.fh{position:sticky;top:0;color:#fff;box-shadow:0 3px 0 #D9A8B0;padding:14px max(4vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:2}
+.fh h2{font-size:clamp(24px,4vw,34px)}.fh p{margin:2px 0 0;opacity:.85;font-size:14px}
+.fb{max-width:820px;margin:auto;padding:20px 16px 60px}
+.intro{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:18px;font-size:15px}
+.sec{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.sec h3{font-size:26px;margin-bottom:6px}
+.q{padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
+.q p{margin:0 0 10px;font-weight:600}
+.q.miss p{color:var(--stop)}.q.miss p::after{content:" — wymagana odpowiedź";font-weight:400;font-size:14px}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.yn label{position:relative}
+.yn input{position:absolute;opacity:0;width:1px;height:1px}
+.yn span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.yn input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.yn input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.det{margin-top:10px}
+#pad{width:100%;height:180px;background:#fff;border:1px dashed var(--mut);border-radius:14px;touch-action:none;display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:50;font-weight:600}
+</style>
+<div id="auth" class="auth"><div class="acard" id="acard"><p class="sub">Ładowanie…</p></div></div>
+<style>
+:root{--bg:#F7F1EF;--pan:#FBFAF7;--ink:#121212;--mut:#6e6861;--line:#EBDCDD;--soft:#F9EFEF;--top:#FBFAF7;--acc:#A35F6B;--gold:#E9BEC5;--gl:#F3CED4}
+h1,h2,h3,.svc b,.prof h4,.grp h4,.kpi b,.dlg h2{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em}
+.top{background:var(--pan);border-bottom:0;padding-bottom:34px}
+.top::after{height:12px;bottom:0;background:var(--fur) center/cover no-repeat}
+.top::before{content:"";position:absolute;left:0;right:0;bottom:12px;height:1px;background:var(--gold)}
+.top .in{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+.top h1.wm{font-size:clamp(50px,7.5vw,84px);letter-spacing:.07em;line-height:1;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);-webkit-text-fill-color:var(--ink);margin-top:4px}
+.by{margin:8px 0 2px!important;color:var(--acc)!important;font-weight:600;font-size:14px!important;letter-spacing:.04em}
+.arch{position:relative;justify-self:end;width:100%;max-width:280px;height:clamp(200px,22vw,270px);border-radius:999px 999px 26px 26px;background:var(--zarch,#121212) center/cover,#fff;box-shadow:0 24px 50px rgb(18 18 18/.14);outline:1px solid #D9A8B0;outline-offset:7px}
+.arch span{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font:500 44px/1 "Bodoni Moda",serif;color:var(--gl);box-shadow:0 0 0 1px #D9A8B0,0 0 0 7px var(--ink),0 0 0 8px #D9A8B0}
+.gold,button.acc,a.btn,.av{background:var(--ink);color:var(--gl)!important;box-shadow:inset 0 0 0 1px rgb(243 206 212/.35)}
+.plus{background:var(--gold);color:var(--ink)!important;box-shadow:0 0 0 1px #D9A8B0,0 6px 16px rgb(163 95 107/.25)}
+.av{box-shadow:0 0 0 1px #D9A8B0;font-family:"Bodoni Moda",serif;font-weight:600}
+.nav button.on{background:var(--ink);color:var(--gl);border-color:var(--ink)}
+.it.on{background:var(--soft);box-shadow:inset 3px 0 0 #D9A8B0}
+.pane{position:relative;padding-top:clamp(22px,3.4vw,34px)}
+.pane::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:18px 18px 0 0;background:var(--fur) center/cover no-repeat}
+.pane::after{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:var(--gold)}
+
+.dlg{position:relative;padding-top:30px;overflow-x:hidden}
+.dlg::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--fur) center/cover no-repeat}
+.fh{box-shadow:none}.fh::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:var(--fur) center/cover no-repeat;border-top:1px solid #D9A8B0}
+.toast{background:var(--ink);color:var(--gl);box-shadow:0 0 0 1px #D9A8B0}
+.hello .zw{font:500 clamp(72px,13vw,150px)/1 "Bodoni Moda",serif;letter-spacing:.06em;background:var(--fur) center/700px auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .05em}
+.hello .rule{width:120px;height:1px;background:var(--gold)}
+.hello small{color:var(--acc);font-weight:600;letter-spacing:.06em}
+.tabs button.on{box-shadow:inset 0 -2px 0 #D9A8B0}
+.maps button.on,.day.now{border-color:#D9A8B0}.day.now{box-shadow:0 0 0 1px #D9A8B0}
+@media(max-width:700px){.arch{display:none}.top .in{grid-template-columns:minmax(0,1fr)}.top h1.wm{font-size:48px}.pane::before{border-radius:16px 16px 0 0}}
+.top{background:var(--fur) center/cover no-repeat;padding:clamp(26px,5vw,56px) max(4vw,16px) clamp(30px,5vw,56px)}
+.top::before,.top::after{display:none}
+.top .in{grid-template-columns:minmax(0,760px);justify-content:start}
+.top .in>div:first-child{background:rgb(251 250 247/.96);border-radius:22px;padding:clamp(18px,3vw,30px) clamp(18px,3vw,34px);box-shadow:0 20px 50px rgb(0 0 0/.35);outline:1px solid #D9A8B0;outline-offset:-8px}
+.top h1.wm{font-size:clamp(44px,7vw,78px);letter-spacing:.02em}.top h1.wm i{font-style:italic;font-weight:500;letter-spacing:0;color:#A35F6B;-webkit-text-fill-color:#A35F6B;text-transform:none}
+.pane::before{height:10px}.pane::after{top:10px}
+.hello .zw{background-size:900px auto;letter-spacing:.04em}.hello .zl{font:italic 500 clamp(34px,5vw,56px)/1 "Bodoni Moda",serif;color:#A35F6B;margin:-4px 0 6px}
+@media(max-width:700px){.top{padding:16px 12px 18px}.top .in>div:first-child{padding:16px 16px 14px;outline-offset:-6px}.top h1.wm{font-size:40px}}
+.phw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.phc{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--pan);min-width:0}
+.phc h3 small{color:var(--mut);font-weight:400;font-size:.7em}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.phg figure{position:relative;margin:0}
+button.pht{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:var(--soft);min-height:0;height:auto}
+.pht img,.gp img,.cmp img{width:100%;height:100%;object-fit:cover;display:block}
+button.phx{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:rgb(18 18 18/.72);color:#fff;font-size:22px;line-height:1;border:0}
+.phe{color:var(--mut);font-size:14px;margin:4px 0}
+.btnf{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--gl);font-weight:700;cursor:pointer;white-space:nowrap}
+.btnf:focus-within{outline:2px solid #D9A8B0;outline-offset:2px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.cmp figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--soft)}
+.cmp figcaption,.gp figcaption{position:absolute;left:8px;bottom:8px;background:rgb(251 250 247/.92);color:var(--ink);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:18px}
+button.gi{display:block;text-align:left;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--pan);width:100%;height:auto;white-space:normal;color:var(--ink)}
+.gh{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-weight:500;font-size:14px;margin-bottom:8px}.gh small{margin-left:auto;color:var(--mut)}
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gp figure{margin:0;position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--soft)}
+.gp figure.no{display:grid;place-items:center}.gp figure.no figcaption{position:static;background:none;color:var(--mut);font-weight:500}
+.lbx{position:fixed;inset:0;z-index:80;background:rgb(12 10 10/.92);display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.lbx img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:12px;object-fit:contain}
+.lbb{display:flex;gap:10px;align-items:center;color:#fff;flex-wrap:wrap;justify-content:center}
+.lbb button{min-height:44px;min-width:44px;background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.25);border-radius:999px;padding:0 16px;font-size:18px}
+@media(max-width:700px){.phw{grid-template-columns:minmax(0,1fr)}.phg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tbar{align-items:center}
+.wkh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.wkh>b{font:500 22px/1.2 "Bodoni Moda",serif}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:20px}
+button.sd{display:grid;justify-items:center;gap:2px;padding:8px 2px;min-height:64px;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--pan);color:var(--ink)}
+.sd small{font-size:12px;color:var(--mut);font-weight:600}.sd b{font-size:19px;line-height:1.1}.sd i{font-style:normal;font-size:11px;font-weight:700;min-height:16px;color:#A35F6B}
+.sd.td{border-color:#D9A8B0;box-shadow:0 0 0 1px #D9A8B0}
+.sd.on{background:var(--ink);border-color:var(--ink);color:#fff}.sd.on small{color:#F3CED4}.sd.on i{color:#F3CED4}
+.dayh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.dayh h3{margin:0;font-size:24px}.dayh p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.agl-list{display:grid}
+button.ag{display:grid;grid-template-columns:64px 3px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;height:auto;min-height:64px;padding:12px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font-weight:400}
+button.ag:hover{background:var(--soft)}
+.agt{display:grid;line-height:1.25}.agt b{font-size:16px}.agt small{color:var(--mut);font-size:13px}
+.agl{align-self:stretch;border-radius:3px}
+.agm{display:grid;min-width:0;line-height:1.3}.agm b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agm small{color:var(--mut);font-size:14px}
+.ags{font-size:12px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.ag.odw .agt,.ag.odw .agm{opacity:.45;text-decoration:line-through}.ags.odw{color:var(--stop);border-color:currentColor}
+.ag.done .agm b{color:var(--mut)}
+button.gap{display:flex;gap:12px;align-items:center;width:100%;height:auto;min-height:44px;padding:6px 6px 6px 78px;border:0;border-bottom:1px dashed var(--line);border-radius:0;background:none;color:var(--mut);font-size:13px;font-weight:500;text-align:left}
+button.gap span{color:#A35F6B;font-weight:700}button.gap:hover{background:var(--soft);color:var(--ink)}
+.lgh{margin:18px 0 2px;font-size:15px}
+@media(max-width:700px){.strip{gap:4px}button.sd{min-height:60px;padding:6px 0}.sd b{font-size:17px}button.ag{grid-template-columns:52px 3px minmax(0,1fr) auto;gap:10px}button.gap{padding-left:64px}.wkh>b{font-size:19px}}
+.sd i{font-size:10px!important}.sd.off{background:var(--soft)}.sd.off b{color:var(--mut)}.sd u{display:block;width:6px;height:6px;border-radius:50%;background:#D9A8B0;margin-top:1px}.sd.on u{background:#F3CED4}
+.dayh h3 small{font:600 14px Manrope,sans-serif;color:#A35F6B}
+button.gap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;padding-left:78px}button.gap em{font-style:normal}button.gap i{font-style:normal;font-weight:700;color:#A35F6B;border:1px solid #D9A8B0;border-radius:999px;padding:4px 12px}
+.agr{display:grid;justify-items:end;gap:4px;text-align:right}.agr small{font-weight:700;font-size:14px}
+.ags.loy{background:#F3CED4;border-color:#F3CED4;color:#7a3f4a}
+.fbar{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}.fbar .f{flex:1 1 240px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}button.slot{min-height:44px;border:1px solid #D9A8B0;background:var(--pan);border-radius:999px;padding:0 16px;font-weight:700;color:var(--ink)}button.slot:hover{background:#F9EFEF}
+.hrs,.prc{display:grid;gap:8px}.hr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}.hr .ck{margin:0}
+.pr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;padding-bottom:8px;border-bottom:1px solid var(--line)}.pr span{font-weight:600;font-size:14px;align-self:center}.pr label{display:grid;gap:4px;font-size:12px;color:var(--mut)}
+.lbar{display:flex;gap:4px}.lbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}.lbar i.on{background:#D9A8B0}.lbar i.last{background:#F3CED4;outline:1px solid #A35F6B;outline-offset:-1px}
+.box.loyb{border-color:#D9A8B0;background:#FCF3F4}
+#aPr{margin:4px 0 0;font-size:14px;color:var(--mut)}#aPr b{color:#7a3f4a}
+@media(max-width:700px){button.gap{padding-left:62px}.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr span{grid-column:1/-1}.hr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hr .ck{grid-column:1/-1}}
+/* ===== styl: luksus, oldskul, nowocześnie ===== */
+:root{--disp:"Anton","Arial Narrow",Impact,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+.top h1.wm{font:400 clamp(56px,9vw,108px)/.88 var(--disp);letter-spacing:.005em;text-transform:uppercase;margin:0}
+.top h1.wm i{font:italic 500 .62em/1 "Bodoni Moda",serif;text-transform:none;letter-spacing:0;margin-left:.08em;color:#A35F6B;-webkit-text-fill-color:#A35F6B;vertical-align:.08em}
+.top .in>div:first-child{position:relative;overflow:hidden;background:var(--guil) right -70px top -60px/330px no-repeat,linear-gradient(#FBFAF7,#FBFAF7);outline:1px solid #A35F6B;outline-offset:-7px}
+.top .in>div:first-child::before{content:"";position:absolute;inset:11px;border:1px solid #D9A8B0;border-radius:15px;pointer-events:none}
+.top .in>div:first-child>*{position:relative}
+.serial{display:block;font:700 12px/1 var(--mono);letter-spacing:.14em;color:var(--ink);margin:10px 0 2px;text-transform:uppercase}
+.serial b{color:#A35F6B}
+.by{font:700 12px/1.4 var(--mono)!important;letter-spacing:.1em;text-transform:uppercase}
+.wave{height:12px;margin:12px 0 14px;background:var(--wave) left center/240px 12px repeat-x;opacity:.9}
+.nav button,.seg button{text-transform:uppercase;letter-spacing:.09em;font-size:13px}
+.tbar h2,.sh h3,.dayh h3,.lgh,.hello h2,.box h3,.phc h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+.tbar h2{font-size:clamp(34px,5vw,46px);line-height:1}.sh h3{font-size:22px}.dayh h3{font-size:26px}.lgh{font-size:16px;letter-spacing:.06em}
+.box h3{font-size:13px;letter-spacing:.1em;color:var(--mut)}
+.phc h3{font-size:18px}.phc h3 small{font-family:var(--mono)}
+.sh{border-bottom:3px double #D9A8B0;padding-bottom:8px}
+.agt b,.agt small,.sd b,.gap span,.slot,.agr small,.tl .d,.wkh>b,.serial,.lbb span,.gh b,#aPr{font-family:var(--mono)}
+.sd b{font-size:20px}.agt b{font-size:15px}.wkh>b{font:700 15px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.av{font:400 17px/1 var(--disp)!important;letter-spacing:.04em;background:var(--ink);color:#F3CED4!important;box-shadow:0 0 0 2px var(--pan),0 0 0 3px #D9A8B0}
+.it b{font-weight:700}
+.ags.loy{transform:rotate(-2deg);box-shadow:1px 1px 0 #7a3f4a}
+.cnt{font-family:var(--mono)}
+/* zdjęcia jak w klasycznym albumie */
+.cmp figure,.gp figure:not(.no),button.pht{background:#fff;padding:6px;box-shadow:0 6px 18px rgb(18 18 18/.12)}
+.cmp figure img,.gp figure img,button.pht img{border-radius:2px}
+.cmp figure::after,.gp figure:not(.no)::after,button.pht::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#121212 0 12px,transparent 12.5px) top left/20px 20px no-repeat,linear-gradient(225deg,#121212 0 12px,transparent 12.5px) top right/20px 20px no-repeat,linear-gradient(45deg,#121212 0 12px,transparent 12.5px) bottom left/20px 20px no-repeat,linear-gradient(315deg,#121212 0 12px,transparent 12.5px) bottom right/20px 20px no-repeat}
+button.pht{position:relative;border-radius:4px}.cmp figure,.gp figure{border-radius:4px}
+.cmp figure:first-child{transform:rotate(-1.2deg)}.cmp figure:last-child{transform:rotate(1.2deg)}
+.cmp figcaption,.gp figcaption{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;left:12px;bottom:12px}
+/* lista klientek: bazy usług i alfabet */
+.lhead{position:sticky;top:-8px;z-index:2;background:var(--pan);margin:-8px -8px 6px;padding:10px 8px 8px;border-bottom:1px solid var(--line)}
+.bases{display:flex;flex-wrap:wrap;gap:6px}.bases::-webkit-scrollbar{display:none}
+button.bz{flex:none;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--pan);padding:0 12px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+button.bz small{font-family:var(--mono);color:var(--mut);margin-left:4px}
+button.bz.on{background:var(--ink);border-color:var(--ink);color:#F3CED4}button.bz.on small{color:#F3CED4}
+.az{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}
+button.azl{min-width:30px;min-height:30px;padding:0 4px;border:0;border-radius:8px;background:none;font:400 15px/1 var(--disp);color:var(--ink)}
+button.azl:hover{background:#F9EFEF;color:#A35F6B}
+.lt{font:400 22px/1 var(--disp);color:#A35F6B;padding:12px 10px 4px;border-bottom:1px solid var(--line);margin-bottom:2px;scroll-margin-top:110px}
+@media (pointer:coarse),(any-pointer:coarse){button.bz{min-height:44px}button.azl{min-width:36px;min-height:44px}}
+@media(max-width:700px){.top h1.wm{font-size:56px}.top .in>div:first-child{background-size:220px;background-position:right -60px top -50px}.lhead{top:0}}
+:root{--fur:url("assets/fur.webp")}
+</style>
+<div id="ov" class="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="fill" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{if(!s)return'—';const[y,m,d]=String(s).slice(0,10).split('-');return d+'.'+m+'.'+y};
+const age=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;return a};
+const lvl={stop:'Przeciwwskazanie',warn:'Do konsultacji'};
+
+/* ---------- ankiety ---------- */
+const yn=(id,t,f='',d='',fo='tak')=>({id,t,k:'yn',f,d,fo});
+const ch=(id,t,o,fl={})=>({id,t,k:'ch',o,fl});
+const tx=(id,t)=>({id,t,k:'tx'});
+const base=cf=>[
+  yn('ciaza','Czy jesteś w ciąży lub karmisz piersią?',cf),
+  yn('alergie','Czy masz jakiekolwiek alergie (leki, kosmetyki, metale, lateks, pokarmy)?','warn','Na co?'),
+  yn('leki','Czy przyjmujesz obecnie leki, także hormonalne lub suplementy?','warn','Jakie?'),
+  yn('onko','Czy jesteś w trakcie leczenia onkologicznego (chemio- lub radioterapia)?','stop'),
+  yn('cukrzyca','Czy chorujesz na cukrzycę?','warn'),
+  yn('padaczka','Czy chorujesz na padaczkę?','warn'),
+  yn('auto','Czy masz chorobę autoimmunologiczną lub obniżoną odporność (np. Hashimoto, łuszczyca, toczeń)?','warn','Jaką?')
+];
+const eyes=()=>[
+  yn('spoj','Czy masz obecnie zapalenie spojówek, jęczmień, gradówkę lub zapalenie brzegów powiek?','stop'),
+  yn('oper','Czy w ciągu ostatnich 6 miesięcy przeszłaś zabieg lub operację oka (np. laserowa korekcja wzroku, zaćma)?','stop','Jaki i kiedy?'),
+  yn('jaskra','Czy chorujesz na jaskrę, zespół suchego oka lub masz nadwrażliwe, łzawiące oczy?','warn','Opisz'),
+  yn('krople','Czy stosujesz krople do oczu lub serum na porost rzęs?','warn','Jakie?'),
+  yn('soczewki','Czy nosisz soczewki kontaktowe? (przed zabiegiem trzeba je zdjąć)')
+];
+const test=ch('test','Test uczuleniowy na preparaty',['Wykonany – bez reakcji','Wykonany – wystąpiła reakcja','Nie wykonano'],{'Wykonany – wystąpiła reakcja':'stop','Nie wykonano':'warn'});
+const truth='Oświadczam, że odpowiedzi są zgodne z prawdą. O zmianach stanu zdrowia poinformuję przed kolejnym zabiegiem.';
+const photo='Zgadzam się na zdjęcia przed i po zabiegu do dokumentacji w karcie.';
+const SV={
+ rzesy:{n:'Przedłużanie rzęs',c:'#121212',s:'Metoda 1:1, objętość, efekty specjalne',
+  sec:[
+   {t:'Zdrowie',q:base('warn').concat([yn('hormony','Czy masz chorobę tarczycy lub przechodzisz zmiany hormonalne (leczenie hormonalne, menopauza)?','warn')])},
+   {t:'Oczy',q:eyes().concat([
+     yn('wypad','Czy zauważasz nadmierne wypadanie rzęs lub łysienie plackowate?','warn'),
+     yn('tricho','Czy zdarza Ci się wyrywać lub mocno pocierać rzęsy?','warn')])},
+   {t:'Kleje i wcześniejsze stylizacje',q:[
+     yn('klej','Czy masz uczulenie na kleje (cyjanoakrylany), plastry, taśmy lub lateks?','stop'),
+     yn('byla','Czy miałaś już przedłużane rzęsy?','','Kiedy ostatnio i jaką metodą?'),
+     yn('reakcja','Czy po wcześniejszych zabiegach na rzęsach pojawiło się zaczerwienienie, obrzęk, swędzenie lub pieczenie?','warn','Opisz'),
+     yn('lami','Czy w ostatnich 6 tygodniach miałaś laminację lub lifting rzęs?','warn')]},
+   {t:'Komfort podczas zabiegu',q:[
+     yn('lez','Czy możesz leżeć na plecach ok. 2 godzin z zamkniętymi oczami?','warn','','nie'),
+     yn('katar','Czy masz obecnie katar, kaszel lub alergię sezonową z łzawieniem?','warn'),
+     yn('klaustro','Czy odczuwasz lęk lub dyskomfort przy dłuższym zamknięciu oczu?','warn')]},
+   {t:'Nawyki i pielęgnacja',q:[
+     ch('spanie','Jak najczęściej śpisz?',['Na plecach','Na boku','Na brzuchu']),
+     ch('demak','Czym zwykle robisz demakijaż oczu?',['Płyn micelarny','Olejek lub płyn dwufazowy','Pianka lub żel','Nie maluję oczu']),
+     yn('tusz','Czy używasz wodoodpornego tuszu lub zalotki?'),
+     yn('sauna','Czy często korzystasz z sauny, basenu lub intensywnie trenujesz?')]},
+   {t:'Twoje oczekiwania',q:[
+     ch('efekt','Jaki efekt Cię interesuje?',['Naturalny (1:1)','Lekka objętość (2–3D)','Objętość (4–6D)','Mega volume','Efekty specjalne / awangarda','Doradź mi']),
+     tx('ocz','Opisz oczekiwania lub inspiracje (np. zdjęcie z Instagrama)')]}],
+  zg:[truth,'Zostałam poinformowana o przebiegu zabiegu, możliwych reakcjach oraz pielęgnacji: bez moczenia rzęs przez 24–48 h, bez olejków przy oczach, regularne czesanie i mycie rzęs, uzupełnienie co 2–4 tygodnie.'],
+  pr:['Czas zabiegu','Cena']},
+ kor:{n:'Laminacja koreańska rzęs',c:'#7a6a55',s:'Uniesienie, skręt i odżywienie rzęs',
+  sec:[
+   {t:'Zdrowie',q:base('warn')},
+   {t:'Oczy',q:eyes()},
+   {t:'Rzęsy i wcześniejsze zabiegi',q:[
+     yn('przedl','Czy masz obecnie przedłużane rzęsy lub zdjęłaś je w ostatnich 2 tygodniach?','warn'),
+     yn('lamiP','Czy w ostatnich 6–8 tygodniach miałaś laminację, lifting lub trwałą rzęs?','warn','Kiedy?'),
+     yn('slabe','Czy Twoje rzęsy są bardzo krótkie, osłabione lub łamliwe?','warn'),
+     yn('wypad','Czy zauważasz nadmierne wypadanie rzęs?','warn')]},
+   {t:'Alergie na preparaty',q:[
+     yn('prep','Czy masz uczulenie na preparaty do trwałej, laminacji lub keratynę?','stop'),
+     yn('farba','Czy masz uczulenie na farby do włosów, rzęs lub hennę?','stop'),
+     yn('klej','Czy masz uczulenie na kleje kosmetyczne lub silikon?','warn'),
+     yn('reakcja','Czy po zabiegach na rzęsach lub brwiach wystąpiła kiedyś reakcja (pieczenie, obrzęk, wysypka)?','warn','Opisz'),
+     test]},
+   {t:'Komfort podczas zabiegu',q:[
+     yn('lez','Czy możesz leżeć ok. godziny z zamkniętymi oczami?','warn','','nie'),
+     yn('katar','Czy masz obecnie katar lub alergię sezonową z łzawieniem?','warn')]},
+   {t:'Twoje oczekiwania',q:[
+     ch('efekt','Jaki efekt Cię interesuje?',['Delikatne uniesienie','Mocne podkręcenie','Doradź mi']),
+     ch('kolor','Koloryzacja rzęs',['Czarna','Brąz / grafit','Bez koloryzacji']),
+     yn('botoks','Czy chcesz dodatkową odżywkę (botoks / keratyna) w ramach zabiegu?')]}],
+  zg:[truth,'Zostałam poinformowana o przebiegu zabiegu i pielęgnacji: przez 24 h bez wody, pary, sauny i tuszu; potem codziennie odżywka lub olejek do rzęs. Efekt utrzymuje się zwykle 6–8 tygodni.'],
+  pr:['Rozmiar wałków','Preparat etap 1 / czas','Preparat etap 2 / czas','Farba / czas','Odżywka','Cena']},
+ brwi:{n:'Laminacja brwi',c:'#4a443d',s:'Stylizacja, koloryzacja i regulacja',
+  sec:[
+   {t:'Zdrowie',q:base('warn')},
+   {t:'Skóra w okolicy brwi',q:[
+     yn('zmiany','Czy masz w okolicy brwi stan zapalny, ranki, trądzik, AZS, łuszczycę lub łojotokowe zapalenie skóry?','stop','Opisz'),
+     yn('opr','Czy masz obecnie opryszczkę lub inną infekcję skóry twarzy?','stop'),
+     yn('izo','Czy w ostatnich 6 miesiącach przyjmowałaś izotretynoinę (lek na trądzik)?','stop'),
+     yn('kwasy','Czy w ostatnich 2 tygodniach stosowałaś w okolicy brwi retinol, kwasy lub peeling chemiczny?','warn'),
+     yn('botoks','Czy w ostatnich 2 tygodniach miałaś botoks lub wypełniacz w okolicy czoła?','warn'),
+     yn('opal','Czy w ostatnich 48 godzinach opalałaś się lub korzystałaś z solarium?','warn'),
+     yn('pmu','Czy masz makijaż permanentny brwi?','','Kiedy wykonany?')]},
+   {t:'Alergie i wcześniejsze zabiegi',q:[
+     yn('prep','Czy masz uczulenie na preparaty do trwałej, laminacji lub keratynę?','stop'),
+     yn('farba','Czy masz uczulenie na farby do włosów, brwi lub hennę?','stop'),
+     yn('reakcja','Czy po zabiegach na brwiach wystąpiła kiedyś reakcja (pieczenie, obrzęk, wysypka)?','warn','Opisz'),
+     yn('lamiP','Czy w ostatnich 6–8 tygodniach miałaś laminację brwi?','warn','Kiedy?'),
+     test]},
+   {t:'Twoje oczekiwania',q:[
+     ch('kolor','Koloryzacja brwi',['Jasny brąz','Ciemny brąz','Grafit','Bez koloryzacji','Doradź mi']),
+     ch('reg','Regulacja',['Pęseta','Wosk','Nić','Bez regulacji']),
+     tx('ksz','Jaki kształt brwi Ci odpowiada?')]}],
+  zg:[truth,'Zostałam poinformowana o przebiegu zabiegu i pielęgnacji: przez 24 h bez wody, pary i makijażu brwi; potem codzienne czesanie i odżywka. Efekt utrzymuje się zwykle 4–8 tygodni.'],
+  pr:['Preparat etap 1 / czas','Preparat etap 2 / czas','Farba / oksydant / czas','Regulacja','Odżywka','Cena']},
+ pmu:{n:'Makijaż permanentny brwi',c:'#A35F6B',s:'Ombre, pudrowe, cieniowanie',
+  sec:[
+   {t:'Zdrowie',q:base('stop').concat([
+     yn('krzep','Czy masz zaburzenia krzepnięcia lub przyjmujesz leki przeciwzakrzepowe? (nie odstawiaj ich bez zgody lekarza)','warn','Jakie?'),
+     yn('serce','Czy masz chorobę serca, nadciśnienie lub rozrusznik serca?','warn'),
+     yn('zakaz','Czy chorujesz na chorobę zakaźną przenoszoną przez krew (np. WZW B lub C, HIV)?','warn'),
+     yn('keloid','Czy masz skłonność do bliznowców (keloidów) lub przerostowego gojenia?','stop'),
+     yn('antyb','Czy przyjmujesz obecnie antybiotyki?','warn')])},
+   {t:'Skóra w okolicy brwi',q:[
+     yn('zmiany','Czy masz w okolicy brwi stan zapalny, ranki, trądzik, AZS lub łuszczycę?','stop','Opisz'),
+     yn('znam','Czy w okolicy brwi masz znamiona lub zmiany barwnikowe?','stop','Opisz'),
+     yn('opr','Czy miewasz opryszczkę?','warn','Jak często?'),
+     yn('izo','Czy w ciągu ostatnich 12 miesięcy przyjmowałaś izotretynoinę (lek na trądzik)?','stop','Kiedy zakończona?'),
+     yn('kwasy','Czy w ostatnich 4 tygodniach stosowałaś na twarz retinol, kwasy lub peeling chemiczny?','warn'),
+     yn('botoks','Czy w ostatnich 4 tygodniach miałaś botoks lub wypełniacze w okolicy czoła?','warn'),
+     yn('laser','Czy w ostatnich 4 tygodniach miałaś zabiegi laserowe lub mikroigłowe w okolicy brwi?','warn'),
+     yn('opal','Czy w ostatnich 2 tygodniach opalałaś się lub korzystałaś z solarium?','warn')]},
+   {t:'Alergie i wcześniejszy makijaż',q:[
+     yn('znieczul','Czy masz uczulenie na środki znieczulające miejscowo (np. lidokainę)?','stop'),
+     yn('metal','Czy masz uczulenie na metale (np. nikiel)?','warn'),
+     yn('pigm','Czy wystąpiła kiedyś reakcja na pigment, tatuaż lub henna?','stop','Opisz'),
+     yn('byla','Czy masz lub miałaś makijaż permanentny brwi?','','Kiedy i gdzie wykonany?'),
+     yn('remov','Czy w ostatnich 8 tygodniach usuwałaś pigment laserem lub removerem?','warn')]},
+   {t:'Ostatnie 24 godziny',q:[
+     yn('alko','Czy w ostatnich 24 h piłaś alkohol, mocną kawę lub brałaś aspirynę albo ibuprofen?','warn'),
+     yn('mies','Czy masz obecnie menstruację? (skóra może być bardziej wrażliwa)')]},
+   {t:'Twoje oczekiwania',q:[
+     ch('tech','Jaka technika Cię interesuje?',['Ombre','Pudrowa (powder brows)','Cieniowanie','Doradź mi']),
+     ch('int','Intensywność',['Delikatna','Średnia','Wyrazista']),
+     tx('ocz','Kolor, kształt, inspiracje')]}],
+  zg:[truth,'Rozumiem, że makijaż permanentny jest zabiegiem długotrwałym, efekt zależy od skóry i pielęgnacji, a kolor po zabiegu jest intensywniejszy i jaśnieje w trakcie gojenia. Dopigmentowanie zalecane jest po 4–8 tygodniach.','Zostałam poinformowana o zaleceniach: przez ok. 10 dni bez drapania strupków, sauny, basenu, słońca i makijażu brwi; pielęgnacja wskazanym preparatem.'],
+  pr:['Technika','Pigment(y)','Igła / moduł','Urządzenie / parametry','Znieczulenie','Termin dopigmentowania','Cena']}
+};
+const allQ=k=>SV[k].sec.flatMap(s=>s.q);
+const flagsOf=(k,a)=>allQ(k).map(q=>{const v=a[q.id]?.v;const f=q.k==='yn'?(q.f&&v===q.fo?q.f:''):q.k==='ch'?(q.fl[v]||''):'';return f?{id:q.id,t:q.t,f,d:a[q.id]?.d||''}:null}).filter(Boolean);
+const worst=fl=>fl.some(x=>x.f==='stop')?'stop':fl.length?'warn':'';
+const badges=fl=>{const s=fl.filter(x=>x.f==='stop').length,w=fl.length-s;return(s?`<span class="b stop">${s} × przeciwwskazanie</span>`:'')+(w?`<span class="b warn">${w} × do konsultacji</span>`:'')+(!fl.length?'<span class="b ok">Bez uwag</span>':'')};
+
+/* ---------- grafika ---------- */
+const bz=(t,a,b,c)=>[(1-t)**2*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)**2*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
+const bd=(t,a,b,c)=>[2*(1-t)*(b[0]-a[0])+2*t*(c[0]-b[0]),2*(1-t)*(b[1]-a[1])+2*t*(c[1]-b[1])];
+const f1=v=>v.toFixed(1);
+const c3=(t,a,b,c,d)=>{const u=1-t;return[u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]};
+const d3=(t,a,b,c,d)=>{const u=1-t;return[3*u*u*(b[0]-a[0])+6*u*t*(c[0]-b[0])+3*t*t*(d[0]-c[0]),3*u*u*(b[1]-a[1])+6*u*t*(c[1]-b[1])+3*t*t*(d[1]-c[1])]};
+const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+/* pasek o zmiennej szerokości wzdłuż linii (rzęsy, pęseta) */
+const strip=(pts,ws)=>{const A=[],B=[];pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],q=Math.hypot(dx,dy)||1,nx=-dy/q*ws[i]/2,ny=dx/q*ws[i]/2;A.push([p[0]+nx,p[1]+ny]);B.unshift([p[0]-nx,p[1]-ny])});return'M'+A.concat(B).map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'Z'};
+/* rzęsa: wychodzi z powieki (d0), końcówka podkręca się do góry (dt), zwęża się do końca */
+const lash3=(x,y,d0,dt,L,w,col,op=1)=>{const C1=[x+d0[0]*L*.35,y+d0[1]*L*.35],C2=[x+d0[0]*L*.6+dt[0]*L*.15,y+d0[1]*L*.6+dt[1]*L*.15],T=[x+d0[0]*L*.42+dt[0]*L*.58,y+d0[1]*L*.42+dt[1]*L*.58];const P=[],W=[];for(let k=0;k<=8;k++){const s=k/8;P.push(c3(s,[x,y],C1,C2,T));W.push(w*Math.pow(1-s,.8)+.06)}return`<path d="${strip(P,W)}" fill="${col}"${op<1?` fill-opacity="${op.toFixed(2)}"`:''}/>`};
+const lash=(x,y,dx,dy,L,w,bend,col,op=1)=>lash3(x,y,[dx,dy],rot(dx,dy,bend*1.6),L,w,col,op);
+/* ---------- profil stylistki ---------- */
+const PROF=[
+ {t:'Oczy',f:[['oko','Kształt oka',['Migdałowe','Okrągłe','Wąskie','Opadający kącik','Uniesiony kącik','Głęboko osadzone','Wypukłe','Powieka bez załamania']],['osad','Rozstaw oczu',['Normalny','Blisko osadzone','Szeroko osadzone']],['powieka','Powieka',['Bez opadania','Lekko opadająca','Mocno opadająca']],['kolOcz','Kolor oczu','t']]},
+ {t:'Rzęsy naturalne',f:[['rDl','Długość',['Krótkie (do 7 mm)','Średnie (7–9 mm)','Długie (ponad 9 mm)']],['rGr','Grubość',['Cienkie','Średnie','Grube']],['rGe','Gęstość',['Rzadkie','Średnie','Gęste']],['rKi','Kierunek wzrostu',['Proste','Opadające','Naturalnie podkręcone','Krzyżujące się']],['rKo','Kondycja',['Dobra','Osłabione','Łamliwe','Po chorobie lub leczeniu']]]},
+ {t:'Brwi',f:[['bKs','Kształt',['Proste','Łukowate','Zaokrąglone','Opadające','Wznoszące się']],['bGe','Gęstość',['Rzadkie','Średnie','Gęste','Z lukami']],['bKo','Kolor naturalny','t'],['bAs','Asymetria','t']]},
+ {t:'Skóra i uroda',f:[['skora','Typ skóry',['Normalna','Sucha','Tłusta','Mieszana','Wrażliwa']],['fotot','Fototyp',['I – bardzo jasna','II – jasna','III – średnia','IV – oliwkowa','V – ciemna','VI – bardzo ciemna']],['wlosy','Kolor włosów','t']]},
+ {t:'Wizyty i preferencje',f:[['cykl','Cykl uzupełnień',['Co 2 tygodnie','Co 3 tygodnie','Co 4 tygodnie','Okazjonalnie']],['next','Następna wizyta','d'],['ulub','Ulubiona stylizacja','t'],['pref','Preferencje (rozmowa lub cisza, napój, muzyka)','t']]}];
+function profForm(c){
+  const p=c.prof||{};
+  openDlg(`<h2>Profil stylistki</h2><p style="margin-top:-8px;color:var(--mut)">${esc(nm(c))} · wypełnia stylistka</p><form id="pf" class="prof">${PROF.map(g=>`<h4>${esc(g.t)}</h4><div class="fg">${g.f.map(([k,l,o])=>`<label class="f">${esc(l)}${Array.isArray(o)?`<select id="p_${k}"><option value=""></option>${o.map(x=>`<option ${p[k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input id="p_${k}" type="${o==='d'?'date':'text'}" value="${esc(p[k]||'')}">`}</label>`).join('')}</div>`).join('')}
+  <div class="row" style="margin-top:16px"><button class="pri" type="submit">Zapisz profil</button><button class="ghost" type="button" id="cx">Anuluj</button></div></form>`);
+  $('#cx').onclick=closeDlg;
+  $('#pf').onsubmit=async ev=>{ev.preventDefault();const np={};PROF.forEach(g=>g.f.forEach(([k])=>{const v=$('#p_'+k).value.trim();if(v)np[k]=v}));try{await store.saveClient({...c,prof:np});closeDlg();toast('Profil zapisany')}catch(err){toast('Nie zapisano: '+(err?.message||err))}};
+}
+const profBox=c=>{const p=c.prof||{};const any=Object.keys(p).length;
+ return`<div class="sh"><h3>Profil stylistki</h3><button class="ghost" id="edP">${any?'Edytuj profil':'Uzupełnij profil'}</button></div>${any?`<div class="grid">${PROF.map(g=>{const r=g.f.filter(([k])=>p[k]);return r.length?`<div class="box"><h3>${esc(g.t)}</h3><dl>${r.map(([k,l,o])=>`<dt>${esc(l)}</dt><dd>${esc(o==='d'?fmt(p[k]):p[k])}</dd>`).join('')}</dl></div>`:''}).join('')}</div>`:`<div class="empty" style="border:1px dashed var(--line);border-radius:14px;margin-bottom:24px">Kształt oka, rzęsy naturalne, brwi, typ skóry i preferencje klientki — uzupełnij po pierwszej wizycie.</div>`}`};
+
+/* ---------- mapki rzęs ---------- */
+const Z8=[0,0,0,0,0,0,0,0];
+const MAPS={
+ 'Naturalna':{len:[7,8,9,10,10,11,11,10],d:'Łagodne przejścia, najdłuższe w zewnętrznej części'},
+ 'Kocie oko':{len:[7,8,9,10,11,12,13,14],d:'Długości rosną aż do zewnętrznego kącika — wydłuża oko'},
+ 'Lalka':{len:[8,9,11,12,12,12,11,9],d:'Najdłuższe na środku — oko okrągłe i otwarte'},
+ 'Wiewiórka':{len:[7,8,10,11,12,12,11,10],d:'Szczyt w zewnętrznej 1/3, potem lekko krócej — unosi oko'},
+ 'Foxy':{len:[7,7,8,9,10,12,13,13],d:'Krótko na środku, mocne uniesienie zewnętrznej 1/3 (skręt L/M)'},
+ 'Liner':{len:[8,9,10,11,11,12,12,11],liner:1,d:'Gęsta, ciemna baza przy linii rzęs — efekt kreski'},
+ 'Medusa':{len:[8,9,10,10,11,11,11,10],spk:[11,13,12,14,13,15,14,13],med:1,d:'Dużo nieregularnych kolców w kształt gwiazdy'},
+ 'Arabian':{len:[9,10,12,13,14,15,16,16],liner:1,d:'Bardzo długie, gęste, dramatyczne wydłużenie z efektem kreski'},
+ 'Kim K':{len:[8,9,10,10,11,11,11,10],spk:[0,12,0,13,0,14,0,13],d:'Równa baza i regularnie rozmieszczone „słupki”'},
+ 'Wet look':{len:[7,8,8,9,9,10,10,9],spk:[9,10,11,12,12,13,13,12],wet:1,d:'Zamknięte, sklejone kolce — efekt mokrych rzęs'},
+ 'Wispy':{len:[8,9,9,10,10,11,11,10],spk:[10,0,12,0,13,12,0,12],d:'Krótsza baza i dłuższe kolce — efekt poszarpany'}};
+const CURL={J:.1,B:.2,C:.35,CC:.45,D:.55,DD:.65,L:.4,'L+':.5,M:.5,U:.75};
+const OPT={curl:['Skręt',Object.keys(CURL)],th:['Grubość (mm)',['0.03','0.05','0.07','0.10','0.12','0.15','0.18','0.20']],meth:['Metoda',['1:1 klasyczna','2–3D','4–6D','Mega volume','Hybryda']],col:['Kolor rzęs',['Czarny','Ciemny brąz','Brąz','Mix czarny + brąz','Kolorowe akcenty']]};
+const COLS={'Czarny':['#15110d'],'Ciemny brąz':['#4a2830'],'Brąz':['#7a3f4a'],'Mix czarny + brąz':['#15110d','#7a3f4a'],'Kolorowe akcenty':['#15110d','#15110d','#D9A8B0']};
+const mapOf=k=>({len:[...MAPS[k].len],spk:[...(MAPS[k].spk||Z8)],liner:!!MAPS[k].liner,wet:!!MAPS[k].wet,med:!!MAPS[k].med});
+function mapSvg(m,big){
+  const A=[25,175],B=[200,68],C=[375,175],cu=CURL[m.curl]??.35,th=parseFloat(m.th)||.07,cs=COLS[m.col]||COLS['Czarny'],n=big?6:4,spk=m.spk||Z8;let p='',lab='',k=0;
+  const at=(t)=>{const[x,y]=bz(t,A,B,C),[tx,ty]=bd(t,A,B,C),q=Math.hypot(tx,ty);return[x,y,ty/q,-tx/q]};
+  const W=(big?1:.8)*(.9+th*12);
+  const S=mm=>big?mm*7:Math.max(12,(mm-4)*10);
+  m.len.forEach((mm,z)=>{
+    if(m.liner)for(let j=0;j<n*2;j++){const t=.03+.94*(z+(j+.5)/(n*2))/8,[x,y,nx,ny]=at(t),[dx,dy]=rot(nx,ny,(t-.5)*.6);p+=lash(x,y,dx,dy,S(mm)*.5,W*1.5,(t-.5)*.3,'#0d0a08')}
+    for(let j=0;j<n;j++){const t=.03+.94*(z+(j+.5)/n)/8,[x,y,nx,ny]=at(t),[dx,dy]=rot(nx,ny,(t-.5)*.5);p+=lash(x,y,dx,dy,S(mm),W*(m.wet?.8:1),(t-.5)*(.25+cu*.6),cs[k++%cs.length],m.wet?.75:1)}
+    if(spk[z]){const cnt=m.wet||m.med?2:1;for(let h=0;h<cnt;h++){const t=.03+.94*(z+(h+.5)/cnt)/8,[x,y,nx,ny]=at(t),jit=m.med?(h?.16:-.12):0;for(let j=-1;j<=1;j++){const[dx,dy]=rot(nx,ny,(t-.5)*.5+jit-j*.035);p+=lash(x+(-ny)*j*1.6,y+nx*j*1.6,dx,dy,S(spk[z]),W*(m.wet?1.5:1.2),(t-.5)*(.25+cu*.6),'#0d0a08')}}}
+    if(big){const t=.03+.94*(z+.5)/8,[x,y,nx,ny]=at(t);lab+=`<text x="${(x+nx*(mm*7+16)).toFixed(1)}" y="${(y+ny*(mm*7+16)+5).toFixed(1)}">${mm}</text><text x="${(x-nx*18).toFixed(1)}" y="${(y-ny*18+5).toFixed(1)}" fill="var(--mut)" font-size="15">${z+1}</text>`;if(spk[z])lab+=`<text x="${(x+nx*(spk[z]*7+16)).toFixed(1)}" y="${(y+ny*(spk[z]*7+16)-10).toFixed(1)}" fill="#A35F6B">${spk[z]}</text>`}});
+  return`<svg viewBox="-30 -60 460 280" role="img" aria-label="Mapka rzęs"><path d="M25 175 Q200 215 375 175" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M25 175 Q200 68 375 175" fill="none" stroke="#D9A8B0" stroke-width="3"/><g>${p}</g><g font-size="19" font-weight="700" text-anchor="middle" fill="var(--ink)" font-family="Manrope,sans-serif">${lab}</g></svg>`;
+}
+let tab='a',mp=null;
+
+/* ---------- zapis danych ---------- */
+const LK='karty-klientek-v1';
+function sbStore(sb,sid){
+  const C={clients:new Map(),surveys:new Map(),appts:new Map(),settings:new Map()},L={clients:[],surveys:[],appts:[],settings:[]};
+  const vals=k=>[...C[k].values()],emit=k=>L[k].forEach(f=>f());
+  const row=r=>({...r.data,id:r.id,_p:r.parent||undefined});
+  const up=async(k,id,d,parent=null)=>{C[k].set(id,{...d,id});emit(k);const{error}=await sb.from('records').upsert({salon_id:sid,kind:k,id,parent,data:d});if(error){toast('Nie zapisano: '+error.message);throw error}};
+  const rm=async(k,id)=>{C[k].delete(id);emit(k);const{error}=await sb.from('records').delete().match({salon_id:sid,kind:k,id});if(error){toast('Nie usunięto: '+error.message);throw error}};
+  const watch=(k,g)=>{L[k].push(g);g();return()=>{L[k]=L[k].filter(x=>x!==g)}};
+  return{
+    async load(){for(let from=0;;from+=1000){const{data,error}=await sb.from('records').select('kind,id,parent,data').eq('salon_id',sid).range(from,from+999);if(error)throw error;data.forEach(r=>C[r.kind]?.set(r.id,row(r)));if(data.length<1000)break}
+      sb.channel('rec-'+sid).on('postgres_changes',{event:'*',schema:'public',table:'records',filter:'salon_id=eq.'+sid},p=>{const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!C[r.kind])return;if(p.eventType==='DELETE')C[r.kind].delete(r.id);else C[r.kind].set(r.id,row(r));emit(r.kind)}).subscribe()},
+    subClients:f=>watch('clients',()=>f(vals('clients'))),
+    saveClient:c=>up('clients',c.id,c),
+    async delClient(id){for(const x of vals('surveys').filter(x=>x._p===id))await rm('surveys',x.id);await rm('clients',id)},
+    subSurveys:(cid,f)=>watch('surveys',()=>f(vals('surveys').filter(x=>x._p===cid))),
+    saveSurvey:(cid,x)=>up('surveys',x.id,{...x,_p:cid},cid),
+    delSurvey:(cid,id)=>rm('surveys',id),
+    sub:(k,f)=>watch(k,()=>f(vals(k))),
+    set:(k,id,o)=>up(k,id,o),
+    del:(k,id)=>rm(k,id)};
+}
+let store=null,clients=[],sel=null,surveys=[],unS=null,view=null,ready=false;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,2600)};
+const nm=c=>((c.imie||'')+' '+(c.nazwisko||'')).trim()||'Bez imienia';
+const ini=c=>((c.imie||'?')[0]+((c.nazwisko||'')[0]||'')).toUpperCase();
+const cur=()=>clients.find(c=>c.id===sel);
+const toTop=()=>{if(innerWidth<=860){const t=(page==='k'?$('#card'):$('#pg2'));if(t)scrollTo(0,Math.max(0,t.getBoundingClientRect().top+scrollY-8));else scrollTo(0,0)}else scrollTo(0,0)};
+
+let lsvc='';
+const BASES=['rzesy','kor','brwi','pmu'],BN={rzesy:'Przedłużanie rzęs',kor:'Laminacja rzęs',brwi:'Laminacja brwi',pmu:'PMU brwi'};
+const svcsOf=c=>{const s=new Set([...(c.svcs||[]),c.lastSvc].filter(Boolean));appts.forEach(a=>{if(a.cid===c.id&&a.status!=='odw'){const k=BK[a.svc]?.[2];if(k)s.add(k)}});return s};
+const sortKey=c=>((c.nazwisko||c.imie||'')+' '+(c.imie||'')).trim();
+function renderList(){
+  const f=$('#q').value.trim().toLowerCase();
+  const memb={};clients.forEach(c=>memb[c.id]=svcsOf(c));
+  if(lsvc&&!BASES.includes(lsvc))lsvc='';
+  const arr=clients.filter(c=>(!lsvc||memb[c.id].has(lsvc))&&(!f||(nm(c)+' '+(c.tel||'')).toLowerCase().includes(f))).sort((a,b)=>sortKey(a).localeCompare(sortKey(b),'pl',{sensitivity:'base'}));
+  const al=clients.filter(c=>c.alert).length,td0=today(),lastA={};appts.forEach(a=>{if(a.status!=='odw'&&a.date<=td0&&(!lastA[a.cid]||lastA[a.cid].date<a.date))lastA[a.cid]=a});
+  $('#stats').textContent=`${clients.length} ${clients.length===1?'klientka':'klientek'} w kartotece · ${al} z uwagami zdrowotnymi`;
+  if($('#serial'))$('#serial').innerHTML=`Nº <b>${String(clients.length).padStart(4,'0')}</b> · Est. 2026 · ${esc(String(appts.filter(a=>a.status==='done').length).padStart(4,'0'))} wizyt`;
+  const cnt=k=>clients.filter(c=>memb[c.id].has(k)).length;
+  const L=c=>(sortKey(c)[0]||'#').toLocaleUpperCase('pl');
+  const letters=[...new Set(arr.map(L))];
+  let cur0='',html='';
+  arr.forEach(c=>{const l=L(c);if(l!==cur0){cur0=l;html+=`<div class="lt" id="lt-${esc(l)}">${esc(l)}</div>`}
+    html+=`<button class="it${c.id===sel?' on':''}" data-id="${esc(c.id)}"><span class="av">${esc(ini(c))}</span><span><b>${esc(nm(c))}</b><small>${lastA[c.id]?esc(fmt(lastA[c.id].date))+' · '+esc(BK[lastA[c.id].svc]?.[0]||''):c.lastVisit?esc(fmt(c.lastVisit))+' · '+esc(SV[c.lastSvc]?.n||''):esc(c.tel||'Brak wizyt')}</small></span>${c.alert?`<span class="dot ${c.alert}" title="${lvl[c.alert]}"></span>`:''}</button>`});
+  $('#list').innerHTML=`<div class="lhead"><div class="bases" role="tablist" aria-label="Baza klientek wg usługi"><button class="bz${lsvc?'':' on'}" data-bz="">Wszystkie<small>${clients.length}</small></button>${BASES.map(k=>`<button class="bz${lsvc===k?' on':''}" data-bz="${k}">${esc(BN[k])}<small>${cnt(k)}</small></button>`).join('')}</div>${letters.length>1?`<div class="az" aria-label="Skocz do litery">${letters.map(l=>`<button class="azl" data-az="${esc(l)}">${esc(l)}</button>`).join('')}</div>`:''}</div>`+
+   (arr.length?html:`<div class="empty">${clients.length?(f?'Brak wyników wyszukiwania':'Brak klientek w tej bazie'):'Nie masz jeszcze żadnej klientki. Dodaj pierwszą przyciskiem „+ Nowa klientka”.'}</div>`);
+  $('#list').querySelectorAll('[data-bz]').forEach(b=>b.onclick=()=>{lsvc=b.dataset.bz;renderList();$('#list').scrollTop=0});
+  $('#list').querySelectorAll('[data-az]').forEach(b=>b.onclick=()=>{const t=document.getElementById('lt-'+b.dataset.az);if(t)t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  {const on=$('#list .bz.on');if(on&&on.parentElement)on.parentElement.scrollLeft=on.offsetLeft-12}
+}
+
+const hello=()=>`<div class="pane hello"><div class="zw">Beauty</div><div class="zl">Files</div><div class="rule"></div><small>by mbvbeautyy</small><h2>Wybierz kartę klientki</h2><p>Kliknij klientkę na liście albo dodaj nową. W karcie znajdziesz dane, profil stylistki, zgody oraz wszystkie wizyty z ankietami i mapkami rzęs.</p></div>`;
+
+function renderCard(){
+  const c=cur();
+  if(!c){$('#card').innerHTML=hello();document.body.classList.remove('sc');return}
+  if(view)return renderSurvey();
+  const ss=[...surveys].sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created));
+  const last=ss[0];const lf=last?.flags||[];
+  $('#card').innerHTML=`<div class="pane">
+  <button class="ghost back" id="bk">← Lista klientek</button>
+  <div class="ch"><div><h2>${esc(nm(c))}</h2><div class="meta">${c.ur?esc(age(c.ur))+' lat · ':''}w kartotece od ${esc(fmt(c.created))} · ${(n=>n+' '+(n===1?'wizyta':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'wizyty':'wizyt'))(appts.filter(a=>a.cid===c.id&&a.status!=='odw'&&a.date<=today()).length)}${c.prof?.next?' · <b>następna wizyta '+esc(fmt(c.prof.next))+'</b>':''}</div></div>
+   <div class="row"><button class="ghost" id="edC">Edytuj dane</button><button class="del" id="rmC">Usuń kartę</button></div></div>
+  <div class="grid">
+   <div class="box"><h3>Dane kontaktowe</h3><dl><dt>Telefon</dt><dd>${esc(c.tel||'—')}</dd><dt>E-mail</dt><dd class="mail">${esc(c.email||'—')}</dd><dt>Ur.</dt><dd>${esc(fmt(c.ur))}</dd><dt>Skąd</dt><dd>${esc(c.skad||'—')}</dd></dl></div>
+   <div class="box${c.alergie||worst(lf)==='stop'?' alert':''}"><h3>Alergie i uwagi zdrowotne</h3><p style="margin:0 0 8px">${c.alergie?esc(c.alergie):'Brak wpisanych alergii.'}</p>${last?`<div class="row">${badges(lf)}</div><small style="color:var(--mut)">wg ostatniej ankiety z ${esc(fmt(last.date))}</small>`:''}</div>
+   <div class="box"><h3>Zgody</h3><dl><dt>RODO</dt><dd>${c.rodo?'Tak, '+esc(fmt(c.rodoDate)):'<span class="b stop">Brak zgody</span>'}</dd><dt>Zdjęcia</dt><dd>${c.foto?'Tak':'Nie'}</dd><dt>Social media</dt><dd>${c.social?'Tak':'Nie'}</dd></dl></div>
+   ${loyBox(c)}
+   ${c.notatki?`<div class="box"><h3>Notatki stylistki</h3><p style="margin:0;white-space:pre-wrap">${esc(c.notatki)}</p></div>`:''}
+  </div>
+  ${termBox(c)}
+  ${profBox(c)}
+  <div class="sh"><h3>Ankiety i zabiegi</h3><button class="plus" id="addS" aria-label="Dodaj ankietę" title="Dodaj ankietę">+</button></div>
+  ${ss.length?`<ul class="tl">${ss.map(s=>`<li><button data-s="${esc(s.id)}"><span class="d">${esc(fmt(s.date))}</span><span><span class="chip" style="background:${SV[s.svc].c}">${esc(SV[s.svc].n)}</span>${s.map?' <small style="color:var(--mut)">· mapka: '+esc(s.map.style)+'</small>':''}${s.proc&&Object.values(s.proc).some(Boolean)?' <small style="color:var(--mut)">· opisany zabieg</small>':''}</span><span class="fl">${badges(s.flags||[])}</span></button></li>`).join('')}</ul>`:`<div class="empty" style="border:1px dashed var(--line);border-radius:14px">Brak ankiet. Kliknij <b>+</b>, wybierz usługę i daj klientce do wypełnienia.</div>`}
+  ${galBox(ss)}
+  </div>`;
+  $('#bk').onclick=()=>{document.body.classList.remove('sc');scrollTo(0,0)};
+  $('#edC').onclick=()=>clientForm(c);
+  $('#rmC').onclick=()=>ask(`Usunąć kartę klientki ${nm(c)} razem ze wszystkimi ankietami? Tego nie da się cofnąć.`,async()=>{await store.delClient(c.id);sel=null;view=null;renderList();renderCard();toast('Karta usunięta')});
+  $('#addS').onclick=pickSvc;
+  $('#edP').onclick=()=>profForm(c);
+  $('#bookC').onclick=()=>bookForm(null,{cid:c.id});
+  document.querySelectorAll('#card [data-a]').forEach(b=>b.onclick=()=>bookForm(appts.find(a=>a.id===b.dataset.a)));
+  document.querySelectorAll('.tl button').forEach(b=>b.onclick=()=>{view=b.dataset.s;tab='a';renderCard();toTop()});
+  document.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{view=b.dataset.gs;tab='f';renderCard();toTop()});
+}
+
+function renderSurvey(){
+  const c=cur(),s=surveys.find(x=>x.id===view);if(!s){view=null;return renderCard()}
+  const d=SV[s.svc],fl=s.flags||[],fm=Object.fromEntries(fl.map(x=>[x.id,x.f]));
+  if(s.svc!=='rzesy'&&tab==='m')tab='a';
+  const val=(q)=>{const a=s.answers[q.id];if(!a||!a.v)return'—';return q.k==='yn'?(a.v==='tak'?'Tak':'Nie'):a.v};
+  const head=`<button class="ghost" id="bk2" style="margin-bottom:14px">← Karta: ${esc(nm(c))}</button>
+  <div class="ch"><div><span class="chip" style="background:${d.c}">${esc(d.n)}</span><h2 style="margin-top:10px">${tab==='m'?'Mapka i stylizacja':tab==='f'?'Zdjęcia':'Ankieta'} z ${esc(fmt(s.date))}</h2><div class="meta">${esc(nm(c))}</div></div>
+   <div class="row">${tab==='a'?'<button class="ghost" id="cp">Kopiuj jako tekst</button>':''}<button class="del" id="rmS">Usuń wizytę</button></div></div>
+  <div class="tabs"><button data-t="a" class="${tab==='a'?'on':''}">Ankieta</button>${s.svc==='rzesy'?`<button data-t="m" class="${tab==='m'?'on':''}">Mapka rzęs</button>`:''}<button data-t="f" class="${tab==='f'?'on':''}">Zdjęcia${nPh(s)?' ('+nPh(s)+')':''}</button></div>`;
+  let body;
+  if(tab==='f')body=photoBody(c,s);else if(tab==='m'){
+    if(!mp||mp._id!==s.id){mp={style:'Naturalna',...mapOf('Naturalna'),curl:'C',th:'0.07',meth:'1:1 klasyczna',col:'Czarny',brand:'',glue:'',note:'',...(s.map||{}),_id:s.id};if(!mp.spk)mp.spk=[...Z8]}
+    const prev=surveys.filter(x=>x.svc==='rzesy'&&x.map&&x.id!==s.id&&(x.date+x.created)<(s.date+s.created)).sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created))[0];
+    const opt=(v,a,b,dash)=>(dash?`<option value="0" ${!v?'selected':''}>–</option>`:'')+Array.from({length:b-a+1},(_,n)=>n+a).map(n=>`<option ${n===v?'selected':''}>${n}</option>`).join('');
+    body=`${prev?`<div class="row" style="margin-bottom:14px"><button class="ghost" id="cpPrev">Wczytaj stylizację z ${esc(fmt(prev.date))}</button></div>`:''}
+    <p class="lbl">Modelowanie</p><div class="maps">${Object.keys(MAPS).map(k=>`<button data-m="${esc(k)}" class="${mp.style===k?'on':''}" title="${esc(MAPS[k].d)}">${mapSvg({...mp,...mapOf(k)})}${esc(k)}</button>`).join('')}${mp.style==='Własna'?`<button class="on">${mapSvg(mp)}Własna</button>`:''}</div>
+    <div class="big">${mapSvg(mp,1)}</div>
+    <p style="margin:-4px 0 14px;color:var(--mut);font-size:15px"><b style="color:var(--ink)">${esc(mp.style)}</b>${MAPS[mp.style]?' — '+esc(MAPS[mp.style].d):' — mapka zmieniona ręcznie'}</p>
+    <p class="lbl">Długości bazowe (mm) — od wewnętrznego do zewnętrznego kącika</p>
+    <div class="zones">${mp.len.map((v,i)=>`<label>Strefa ${i+1}<select data-z="${i}" id="z${i}">${opt(v,5,18)}</select></label>`).join('')}</div>
+    <p class="lbl">Kolce / słupki (mm) — dla Kim K, wispy, wet look, medusy</p>
+    <div class="zones">${mp.spk.map((v,i)=>`<label>Strefa ${i+1}<select data-k="${i}" id="k${i}">${opt(v,8,20,1)}</select></label>`).join('')}</div>
+    <label class="ck"><input type="checkbox" id="mLin" ${mp.liner?'checked':''}>Gęsta baza przy linii rzęs (efekt kreski)</label>
+    <label class="ck" style="margin-bottom:16px"><input type="checkbox" id="mWet" ${mp.wet?'checked':''}>Kolce zamknięte, efekt mokrych rzęs</label>
+    ${Object.entries(OPT).map(([k,[l,o]])=>`<p class="lbl">${esc(l)}</p><div class="pills">${o.map(v=>`<button data-p="${k}" data-v="${esc(v)}" class="${mp[k]===v?'on':''}">${esc(v)}</button>`).join('')}</div>`).join('')}
+    <div class="pf"><label class="f">Marka rzęs<input id="mBrand" list="brands" value="${esc(mp.brand)}" placeholder="wpisz lub wybierz"></label><label class="f">Klej<input id="mGlue" value="${esc(mp.glue)}"></label></div>
+    <datalist id="brands">${['Noble Lashes','Lovely','Vivienne','Neicha'].map(b=>`<option value="${b}">`).join('')}</datalist>
+    <label class="f" style="margin-top:12px">Uwagi do stylizacji (np. kolor akcentów, dolne rzęsy, korekta asymetrii)<textarea id="mNote">${esc(mp.note)}</textarea></label>
+    <div class="row" style="margin-top:14px"><button class="acc" id="svM">Zapisz mapkę</button></div>`;
+  }else body=`${fl.length?`<div class="box alert" style="margin-bottom:20px"><h3>Wymaga uwagi przed zabiegiem</h3>${fl.map(x=>`<p style="margin:6px 0"><span class="b ${x.f}">${lvl[x.f]}</span> ${esc(x.t)}${x.d?' — <b>'+esc(x.d)+'</b>':''}</p>`).join('')}<small style="color:var(--mut)">Przy przeciwwskazaniu odłóż zabieg lub poproś o zgodę lekarza.</small></div>`:`<div class="box" style="margin-bottom:20px"><span class="b ok">Bez uwag</span> Ankieta nie wskazuje przeciwwskazań.</div>`}
+  ${s.svc==='rzesy'&&s.map?`<div class="box" style="margin-bottom:20px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;align-items:center"><div>${mapSvg(s.map)}</div><div><b>${esc(s.map.style)}</b> · ${esc(s.map.curl)} · ${esc(s.map.th)} mm · ${esc(s.map.meth)}<br><span style="color:var(--mut)">${esc([s.map.col,s.map.brand].filter(Boolean).join(' · '))}</span></div></div>`:''}
+  <div class="ans">${d.sec.map(sec=>`<h4>${esc(sec.t)}</h4>`+sec.q.map(q=>`<div class="ar ${fm[q.id]||''}"><span>${esc(q.t)}${s.answers[q.id]?.d?`<em>${esc(s.answers[q.id].d)}</em>`:''}</span><strong>${esc(val(q))}</strong></div>`).join('')).join('')}</div>
+  <h4>Zgody i podpis</h4>
+  ${d.zg.map(z=>`<p class="ck">✓ ${esc(z)}</p>`).join('')}<p class="ck">${s.foto?'✓':'✗'} ${esc(photo)}</p>
+  ${s.sig?`<img class="sig" alt="Podpis klientki" src="${esc(s.sig)}">`:''}<p style="color:var(--mut);font-size:14px">Podpisano ${esc(fmt(s.date))}</p>
+  <div class="sh" style="margin-top:24px"><h3>Przebieg zabiegu</h3></div>
+  <div class="pf">${d.pr.map((p,i)=>`<label class="f">${esc(p)}<input id="pr${i}" value="${esc(s.proc?.[p]||'')}"></label>`).join('')}</div>
+  <label class="f" style="margin-top:12px">Uwagi, reakcje, zalecenia<textarea id="prU">${esc(s.proc?.uwagi||'')}</textarea></label>
+  <div class="row" style="margin-top:12px"><button class="pri" id="svP">Zapisz przebieg</button></div>`;
+  $('#card').innerHTML=`<div class="pane">${head}${body}</div>`;
+  $('#bk2').onclick=()=>{view=null;tab='a';renderCard();toTop()};
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;renderSurvey()});
+  $('#rmS').onclick=()=>ask('Usunąć tę wizytę razem z ankietą i mapką? Tego nie da się cofnąć.',async()=>{await store.delSurvey(c.id,s.id);view=null;tab='a';const rest=surveys.filter(x=>x.id!==s.id);await syncClient(c,rest);toast('Wizyta usunięta')});
+  if(tab==='f'){bindPhotos(c,s);return}
+  if(tab==='m'){
+    {const ms=$('.maps'),on=ms&&ms.querySelector('.on');if(on)ms.scrollLeft=on.offsetLeft-ms.offsetLeft-16}
+    const keep=()=>{mp.brand=$('#mBrand').value.trim();mp.glue=$('#mGlue').value.trim();mp.note=$('#mNote').value.trim();mp.liner=$('#mLin').checked;mp.wet=$('#mWet').checked};
+    $('#mLin').onchange=$('#mWet').onchange=()=>{keep();renderSurvey()};
+    document.querySelectorAll('[data-k]').forEach(e=>e.onchange=()=>{keep();mp.spk[+e.dataset.k]=+e.value;mp.style='Własna';renderSurvey();$('#k'+e.dataset.k)?.focus()});
+    document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{keep();mp.style=b.dataset.m;Object.assign(mp,mapOf(mp.style));renderSurvey()});
+    document.querySelectorAll('[data-z]').forEach(e=>e.onchange=()=>{keep();mp.len[+e.dataset.z]=+e.value;mp.style='Własna';renderSurvey();$('#z'+e.dataset.z)?.focus()});
+    document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{keep();mp[b.dataset.p]=b.dataset.v;renderSurvey()});
+    if($('#cpPrev'))$('#cpPrev').onclick=()=>{const pv=surveys.filter(x=>x.svc==='rzesy'&&x.map&&x.id!==s.id&&(x.date+x.created)<(s.date+s.created)).sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created))[0];mp={...pv.map,len:[...pv.map.len],spk:[...(pv.map.spk||Z8)],_id:s.id};renderSurvey();toast('Wczytano poprzednią stylizację')};
+    $('#svM').onclick=async()=>{keep();const{_id,...m}=mp;try{await store.saveSurvey(c.id,{...s,map:m});toast('Mapka zapisana')}catch(err){toast('Nie zapisano: '+(err?.message||err))}};
+    return;
+  }
+  $('#svP').onclick=async()=>{const proc={uwagi:$('#prU').value.trim()};d.pr.forEach((p,i)=>proc[p]=$('#pr'+i).value.trim());await store.saveSurvey(c.id,{...s,proc});toast('Przebieg zabiegu zapisany')};
+  $('#cp').onclick=async()=>{const t=[d.n+' — '+nm(c)+' — '+fmt(s.date),...d.sec.flatMap(sec=>['',sec.t.toUpperCase(),...sec.q.map(q=>q.t+' '+val(q)+(s.answers[q.id]?.d?' ('+s.answers[q.id].d+')':''))])].join('\n');try{await navigator.clipboard.writeText(t);toast('Skopiowano')}catch(e){toast('Nie udało się skopiować')}};
+}
+
+let assetsNS=null;
+const phSrc=p=>p?.u&&(/^https:\/\//.test(p.u)||p.u.startsWith('/_blob/'))?p.u:p?.a?'/_blob/'+encodeURIComponent(p.a):(typeof p?.src==='string'&&p.src.startsWith('data:image/')?p.src:'');
+const phs=s=>({before:[...(s?.photos?.before||[])],after:[...(s?.photos?.after||[])]});
+const nPh=s=>{const p=phs(s);return p.before.length+p.after.length};
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?res({blob:b,cv}):rej(new Error('nie udało się przetworzyć zdjęcia')),'image/jpeg',q)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('nieobsługiwany format zdjęcia (zapisz jako JPG lub PNG)'))};im.src=u})}
+async function putPhoto(file){
+  if(assetsNS){const{blob}=await shrink(file,1800,.86);const r=await assetsNS.upload(new File([blob],'zdjecie.jpg',{type:'image/jpeg'}));return{a:r.id,u:r.url}}
+  const{cv}=await shrink(file,1000,.78);return{src:cv.toDataURL('image/jpeg',.78)}}
+function photoBody(c,s){
+  const p=phs(s),ok=c.foto||s.foto;
+  const col=(k,t)=>`<div class="phc"><div class="sh" style="margin:0 0 10px"><h3>${t} <small>(${p[k].length})</small></h3><label class="btnf">+ Dodaj<input type="file" accept="image/*" multiple data-up="${k}" hidden></label></div>
+   <div class="phg">${p[k].length?p[k].map((x,i)=>`<figure><button class="pht" data-lb="${k}:${i}" aria-label="Powiększ zdjęcie ${i+1}"><img loading="lazy" alt="${t}, zdjęcie ${i+1}" src="${esc(phSrc(x))}"></button><button class="phx" data-rm="${k}:${i}" aria-label="Usuń zdjęcie ${i+1}">×</button></figure>`).join(''):`<p class="phe">Brak zdjęć ${k==='before'?'przed':'po'} stylizacji.</p>`}</div></div>`;
+  return `${ok?'':`<div class="box alert" style="margin-bottom:16px"><h3>Brak zgody na zdjęcia</h3><p style="margin:0">Klientka nie zaznaczyła zgody na zdjęcia do dokumentacji. Dodawaj je dopiero po uzyskaniu zgody.</p></div>`}
+  ${p.before.length&&p.after.length?`<div class="cmp"><figure><img alt="Przed stylizacją" src="${esc(phSrc(p.before[0]))}"><figcaption>Przed</figcaption></figure><figure><img alt="Po stylizacji" src="${esc(phSrc(p.after[p.after.length-1]))}"><figcaption>Po</figcaption></figure></div>`:''}
+  <div class="phw">${col('before','Przed stylizacją')}${col('after','Po stylizacji')}</div>`}
+function bindPhotos(c,s){
+  const now=()=>surveys.find(x=>x.id===s.id)||s;
+  const save=ph=>store.saveSurvey(c.id,{...now(),photos:ph});
+  document.querySelectorAll('[data-up]').forEach(inp=>inp.onchange=async()=>{const k=inp.dataset.up,fs=[...inp.files];inp.value='';if(!fs.length)return;
+    toast('Dodaję zdjęcia…');const add=[];for(const f of fs){try{add.push({...await putPhoto(f),t:Date.now()})}catch(e){toast('Nie dodano: '+(e?.message||e))}}
+    if(!add.length)return;const p=phs(now());p[k]=p[k].concat(add);try{await save(p);toast(add.length===1?'Zdjęcie dodane':'Dodano zdjęcia: '+add.length)}catch(e){toast('Nie zapisano: '+(e?.message||e))}});
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.rm.split(':');ask('Usunąć to zdjęcie z karty klientki?',async()=>{const p=phs(now());const[x]=p[k].splice(+i,1);await save(p);if(x?.a&&assetsNS){try{await assetsNS.delete(x.a)}catch(e){}}toast('Zdjęcie usunięte')})});
+  document.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.lb.split(':');lightbox(phs(now())[k],+i,k==='before'?'Przed':'Po')});
+}
+function lightbox(list,i,lab){let n=i;const o=document.createElement('div');o.className='lbx';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  const kd=e=>{if(e.key==='Escape')shut();else if(e.key==='ArrowRight'&&list.length>1){n=(n+1)%list.length;draw()}else if(e.key==='ArrowLeft'&&list.length>1){n=(n-1+list.length)%list.length;draw()}};
+  const shut=()=>{o.remove();document.removeEventListener('keydown',kd)};
+  const draw=()=>{o.innerHTML=`<img alt="${lab}, zdjęcie ${n+1}" src="${esc(phSrc(list[n]))}"><div class="lbb">${list.length>1?'<button id="lbP" aria-label="Poprzednie">‹</button>':''}<span>${lab} · ${n+1}/${list.length}</span>${list.length>1?'<button id="lbN" aria-label="Następne">›</button>':''}<button id="lbC">Zamknij</button></div>`;
+    o.querySelector('#lbC').onclick=shut;const P=o.querySelector('#lbP'),N=o.querySelector('#lbN');if(P)P.onclick=()=>{n=(n-1+list.length)%list.length;draw()};if(N)N.onclick=()=>{n=(n+1)%list.length;draw()}};
+  o.onclick=e=>{if(e.target===o)shut()};document.addEventListener('keydown',kd);draw();document.body.appendChild(o);o.querySelector('#lbC').focus()}
+function galBox(ss){const v=ss.filter(s=>nPh(s));
+  const th=(x,l)=>x?`<figure><img loading="lazy" alt="${l}" src="${esc(phSrc(x))}"><figcaption>${l}</figcaption></figure>`:`<figure class="no"><figcaption>${l}: brak</figcaption></figure>`;
+  return `<div class="sh" style="margin-top:26px"><h3>Zdjęcia przed i po</h3></div>${v.length?`<div class="gal">${v.map(s=>{const p=phs(s);return `<button class="gi" data-gs="${esc(s.id)}"><span class="gh"><b>${esc(fmt(s.date))}</b> · ${esc(SV[s.svc].n)}<small>${nPh(s)} zdj.</small></span><span class="gp">${th(p.before[0],'Przed')}${th(p.after[p.after.length-1],'Po')}</span></button>`}).join('')}</div>`:`<p class="phe" style="margin-bottom:18px">Brak zdjęć. Dodasz je w każdej wizycie, w zakładce „Zdjęcia”.</p>`}`}
+
+async function syncClient(c,list){
+  const ss=[...list].sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created));const l=ss[0];
+  await store.saveClient({...c,svcs:[...new Set(list.map(x=>x.svc))],lastVisit:l?.date||'',lastSvc:l?.svc||'',alert:l?worst(l.flags||[]):''});
+}
+
+function select(id){
+  sel=id;view=null;tab='a';mp=null;surveys=[];if(unS){try{unS()}catch(e){}}
+  unS=store.subSurveys(id,l=>{surveys=l;if(sel===id)renderCard()});
+  document.body.classList.add('sc');renderList();renderCard();toTop();
+}
+
+/* ---------- okna ---------- */
+const openDlg=h=>{$('#dlg').innerHTML=h;$('#ov').hidden=false;setTimeout(()=>$('#dlg').querySelector('input,button')?.focus(),30)};
+const closeDlg=()=>{$('#ov').hidden=true};
+function ask(t,yes){openDlg(`<h2>Na pewno?</h2><p>${esc(t)}</p><div class="row"><button class="del" id="y">Usuń</button><button class="ghost" id="n">Anuluj</button></div>`);$('#y').onclick=()=>{closeDlg();yes()};$('#n').onclick=closeDlg}
+
+function clientForm(c){
+  const e=c||{};
+  openDlg(`<h2>${c?'Edytuj dane':'Nowa klientka'}</h2><form id="cf">
+  <div class="fg"><label class="f">Imię *<input id="fImie" required value="${esc(e.imie||'')}"></label><label class="f">Nazwisko<input id="fNaz" value="${esc(e.nazwisko||'')}"></label>
+  <label class="f">Telefon<input id="fTel" type="tel" value="${esc(e.tel||'')}"></label><label class="f">E-mail<input id="fMail" type="email" value="${esc(e.email||'')}"></label>
+  <label class="f">Data urodzenia<input id="fUr" type="date" value="${esc(e.ur||'')}"></label><label class="f">Skąd o nas wie<select id="fSkad">${['','Instagram','TikTok','Facebook','Booksy','Polecenie','Inne'].map(o=>`<option ${e.skad===o?'selected':''}>${o}</option>`).join('')}</select></label></div>
+  <label class="f">Stałe alergie i uwagi zdrowotne<textarea id="fAl" placeholder="np. uczulenie na lateks">${esc(e.alergie||'')}</textarea></label>
+  <label class="f" style="margin-top:12px">Notatki stylistki<textarea id="fNot" placeholder="np. preferuje skręt C, wrażliwe oczy">${esc(e.notatki||'')}</textarea></label>
+  <label class="ck"><input type="checkbox" id="fRodo" ${e.rodo?'checked':''}>Klientka wyraziła zgodę na przetwarzanie danych osobowych, w tym danych o zdrowiu, w celu wykonania usługi (RODO).</label>
+  <label class="ck"><input type="checkbox" id="fFoto" ${e.foto?'checked':''}>Zgoda na zdjęcia przed i po do dokumentacji.</label>
+  <label class="ck"><input type="checkbox" id="fSoc" ${e.social?'checked':''}>Zgoda na publikację zdjęć w social media.</label>
+  <div class="row" style="margin-top:16px"><button class="pri" type="submit">Zapisz</button><button class="ghost" type="button" id="cx">Anuluj</button></div></form>`);
+  $('#cx').onclick=closeDlg;
+  $('#cf').onsubmit=async ev=>{ev.preventDefault();
+    const rodo=$('#fRodo').checked;
+    const n={...e,id:e.id||uid(),created:e.created||today(),imie:$('#fImie').value.trim(),nazwisko:$('#fNaz').value.trim(),tel:$('#fTel').value.trim(),email:$('#fMail').value.trim(),ur:$('#fUr').value,skad:$('#fSkad').value,alergie:$('#fAl').value.trim(),notatki:$('#fNot').value.trim(),rodo,rodoDate:rodo?(e.rodo?e.rodoDate:today()):'',foto:$('#fFoto').checked,social:$('#fSoc').checked};
+    try{await store.saveClient(n);closeDlg();if(!c)select(n.id);toast('Zapisano kartę')}catch(err){toast('Nie zapisano: '+(err?.message||err))}};
+}
+
+function pickSvc(){
+  openDlg(`<h2>Nowa ankieta</h2><p style="margin-top:-6px;color:var(--mut)">Wybierz usługę. Ankieta otworzy się w trybie dla klientki.</p><div class="svc">${Object.entries(SV).map(([k,v])=>`<button data-k="${k}" style="background:${v.c}"><b>${esc(v.n)}</b><small>${esc(v.s)}</small></button>`).join('')}</div><div class="row" style="margin-top:14px"><button class="ghost" id="cx">Anuluj</button></div>`);
+  $('#cx').onclick=closeDlg;
+  document.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{closeDlg();fill(b.dataset.k)});
+}
+
+function qHtml(q){
+  if(q.k==='tx')return`<div class="q" data-q="${q.id}"><p>${esc(q.t)} <small style="font-weight:400;color:var(--mut)">(opcjonalnie)</small></p><textarea id="t_${q.id}"></textarea></div>`;
+  const opts=q.k==='yn'?[['tak','Tak'],['nie','Nie']]:q.o.map(o=>[o,o]);
+  return`<div class="q" data-q="${q.id}"><p>${esc(q.t)}</p><div class="yn">${opts.map(([v,l])=>`<label><input type="radio" name="r_${q.id}" value="${esc(v)}"><span>${esc(l)}</span></label>`).join('')}</div>${q.d?`<input class="det" id="d_${q.id}" placeholder="${esc(q.d)}" hidden>`:''}</div>`;
+}
+
+function fill(k){
+  const c=cur(),d=SV[k];const F=$('#fill');
+  F.innerHTML=`<div class="fh" style="background:${d.c}"><div><h2>${esc(d.n)}</h2><p>Ankieta przedzabiegowa · ${esc(nm(c))}</p></div><button class="ghost" id="fx" style="color:#fff;border-color:rgb(255 255 255/.5)">Zamknij</button></div>
+  <div class="fb"><div class="intro">Dzień dobry! Prosimy o szczere odpowiedzi — dzięki nim zabieg będzie bezpieczny. Dane są poufne i trafiają tylko do Twojej karty.
+  <label class="f" style="margin-top:12px;max-width:220px">Data zabiegu<input type="date" id="fDate" value="${today()}"></label></div>
+  ${d.sec.map(s=>`<div class="sec"><h3>${esc(s.t)}</h3>${s.q.map(qHtml).join('')}</div>`).join('')}
+  <div class="sec"><h3>Zgody</h3>${d.zg.map((z,i)=>`<label class="ck q" data-q="zg${i}"><input type="checkbox" id="zg${i}">${esc(z)}</label>`).join('')}<label class="ck"><input type="checkbox" id="zgF" ${c.foto?'checked':''}>${esc(photo)}</label></div>
+  <div class="sec q" data-q="sig"><h3>Podpis klientki</h3><p style="font-weight:400;color:var(--mut)">Podpisz się palcem lub rysikiem w ramce.</p><canvas id="pad"></canvas><div class="row" style="margin-top:10px"><button class="ghost" id="clr">Wyczyść podpis</button></div></div>
+  <div class="row"><button class="acc" id="fs" style="min-height:52px;padding:0 28px">Zapisz ankietę</button><button class="ghost" id="fx2">Anuluj</button></div></div>`;
+  F.hidden=false;F.scrollTop=0;document.body.style.overflow='hidden';
+  const close=()=>{F.hidden=true;F.innerHTML='';document.body.style.overflow=''};
+  $('#fx').onclick=$('#fx2').onclick=close;
+  F.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{const id=r.name.slice(2),det=$('#d_'+id);if(det){det.hidden=r.value!=='tak'}r.closest('.q').classList.remove('miss')});
+  // podpis
+  const cv=$('#pad'),ctx=cv.getContext('2d');let drawn=false,down=false;
+  const size=()=>{const r=cv.getBoundingClientRect(),p=Math.min(devicePixelRatio||1,2);cv.width=r.width*p;cv.height=r.height*p;ctx.setTransform(p,0,0,p,0,0);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#1a1010';drawn=false};
+  size();const onR=()=>{if(!drawn&&!F.hidden)size()};addEventListener('resize',onR);
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);ctx.beginPath();ctx.moveTo(x,y)};
+  cv.onpointermove=e=>{if(!down)return;const[x,y]=pt(e);ctx.lineTo(x,y);ctx.stroke();drawn=true;cv.closest('.q').classList.remove('miss')};
+  cv.onpointerup=cv.onpointercancel=()=>down=false;
+  $('#clr').onclick=size;
+  $('#fs').onclick=async()=>{
+    const ans={};let miss=[];
+    allQ(k).forEach(q=>{
+      if(q.k==='tx'){const v=$('#t_'+q.id).value.trim();if(v)ans[q.id]={v};return}
+      const r=F.querySelector(`input[name="r_${q.id}"]:checked`);
+      if(!r){miss.push(q.id);return}
+      ans[q.id]={v:r.value};const det=$('#d_'+q.id);if(det&&r.value==='tak'&&det.value.trim())ans[q.id].d=det.value.trim();
+    });
+    d.zg.forEach((z,i)=>{if(!$('#zg'+i).checked)miss.push('zg'+i)});
+    if(!drawn)miss.push('sig');
+    F.querySelectorAll('.q').forEach(el=>el.classList.toggle('miss',miss.includes(el.dataset.q)));
+    if(miss.length){F.querySelector('.q.miss').scrollIntoView({behavior:'smooth',block:'center'});toast('Uzupełnij zaznaczone pola ('+miss.length+')');return}
+    const t=document.createElement('canvas');t.width=600;t.height=Math.round(600*cv.height/cv.width);t.getContext('2d').drawImage(cv,0,0,t.width,t.height);
+    const s={id:uid(),svc:k,date:$('#fDate').value||today(),created:new Date().toISOString(),answers:ans,flags:flagsOf(k,ans),foto:$('#zgF').checked,sig:t.toDataURL('image/png'),proc:{}};
+    try{$('#fs').disabled=true;await store.saveSurvey(c.id,s);await syncClient(c,surveys.filter(x=>x.id!==s.id).concat(s));close();view=s.id;tab=k==='rzesy'?'m':'a';renderCard();toTop();toast(s.flags.length?'Zapisano — ankieta wymaga uwagi':k==='rzesy'?'Zapisano ankietę — teraz wybierz mapkę':'Zapisano ankietę')}catch(err){$('#fs').disabled=false;toast('Nie zapisano: '+(err?.message||err))}
+  };
+}
+
+
+/* ---------- terminarz ---------- */
+const BK={rzesy:['Przedłużanie rzęs',150,'rzesy'],uzup:['Uzupełnienie rzęs',90,'rzesy'],zdj:['Zdjęcie rzęs',30,''],kor:['Laminacja koreańska rzęs',75,'kor'],brwi:['Laminacja brwi',60,'brwi'],pmu:['Makijaż permanentny brwi',150,'pmu'],dopig:['Dopigmentowanie brwi',90,'pmu'],kons:['Konsultacja',30,'']};
+const bkCol=k=>SV[BK[k]?.[2]]?.c||'#C98A95';
+let page='k',appts=[],settings={},wk=null,tmode='w',showPast=false;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DN=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],DS=['Nd','Pon','Wt','Śr','Czw','Pt','Sob'];
+const addD=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
+const monday=d=>addD(d,-((d.getDay()+6)%7));
+const tmin=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return h*60+m};
+const hm=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
+const tend=a=>hm(tmin(a.time)+(+a.dur||60));
+const apSort=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
+const ST={plan:'Zaplanowana',done:'Odbyta',odw:'Odwołana'};
+const apCard=a=>`<button class="ap ${esc(a.status||'plan')}" data-a="${esc(a.id)}" style="border-left-color:${bkCol(a.svc)}"><span class="t">${esc(a.time)}–${esc(tend(a))}</span><b>${esc(a.name)}</b><small>${esc(BK[a.svc]?.[0]||'')}${a.status==='odw'?' · odwołana':''}</small></button>`;
+
+function go(p){page=p;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.pg===p));
+  $('main').hidden=p!=='k';$('#pg2').hidden=p==='k';$('#q').parentElement.hidden=p!=='k';
+  document.body.classList.toggle('pg',p!=='k');
+  if(p==='t')renderTerm();else if(p==='s')renderSms();else if(p==='a')renderAdmin();if(p==='k'&&!sel)scrollTo(0,0);else toTop()}
+
+function termBox(c){const td=today(),l=appts.filter(a=>a.cid===c.id&&a.date>=td&&a.status!=='odw').sort(apSort),h=appts.filter(a=>a.cid===c.id&&a.date<td).sort(apSort).reverse();
+  return`<div class="sh"><h3>Terminy</h3><button class="acc" id="bookC">+ Umów wizytę</button></div>${l.length?`<div class="grp" style="margin-bottom:24px">${l.map(a=>apCard({...a,name:DN[pd(a.date).getDay()]+', '+fmt(a.date)})).join('')}</div>`:`<div class="empty" style="border:1px dashed var(--line);border-radius:14px;margin-bottom:24px">Brak zaplanowanych wizyt.</div>`}${h.length?`<details class="grp" style="margin:-12px 0 24px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Historia wizyt (${h.length})</summary>${h.map(a=>apCard({...a,name:DN[pd(a.date).getDay()]+', '+fmt(a.date)})).join('')}</details>`:''}`}
+
+let dsel=null;
+const HDEF={1:['09:00','17:00'],2:['09:00','17:00'],3:['09:00','17:00'],4:['09:00','17:00'],5:['09:00','17:00'],6:['09:00','14:00'],0:null};
+const PDEF={rzesy:220,uzup:150,zdj:50,kor:160,brwi:130,pmu:900,dopig:350,kons:0};
+const hoursW=()=>({...HDEF,...(settings.hours||{})});
+const workOf=k=>{const o=settings.dayH?.[k];if(o==='off')return null;if(Array.isArray(o))return o;return hoursW()[pd(k).getDay()]||null};
+const priceOf=s=>{const v=settings.prices?.[s];return v===undefined||v===null||v===''?(PDEF[s]??0):+v};
+const durOf=s=>+(settings.durs?.[s])||BK[s]?.[1]||60;
+const loyal=()=>({on:true,n:5,pct:15,...(settings.loyal||{})});
+const zl=v=>(Math.round((+v||0)*100)/100).toLocaleString('pl-PL')+' zł';
+function visitNo(a){if(!a?.cid)return 0;return appts.filter(x=>x.cid===a.cid&&x.status!=='odw'&&x.id!==a.id&&(x.date+x.time)<(a.date+a.time)).length+1}
+const isLoyal=a=>{const L=loyal();return!!(L.on&&L.n>1&&a.cid&&a.status!=='odw'&&visitNo(a)%L.n===0)};
+const apPrice=a=>{const base=a.price!=null&&a.price!==''?+a.price:priceOf(a.svc),d=isLoyal(a)?+loyal().pct:0;return{base,d,fin:Math.round(base*(100-d))/100}};
+const loyalState=c=>{const L=loyal(),n=appts.filter(x=>x.cid===c.id&&x.status!=='odw').length;return{n,toGo:L.n-(n%L.n),L}};
+const nowMin=()=>{const d=new Date();return Math.ceil((d.getHours()*60+d.getMinutes())/15)*15};
+function freeOf(k,min=30){const td=today();if(k<td)return[];const w=workOf(k);if(!w)return[];let s=tmin(w[0]);const e=tmin(w[1]);if(k===td)s=Math.max(s,nowMin());const out=[];
+  appts.filter(a=>a.date===k&&a.status!=='odw').sort(apSort).forEach(a=>{const st=tmin(a.time),en=st+(+a.dur||60);if(Math.min(st,e)-s>=min)out.push([s,Math.min(st,e)]);s=Math.max(s,en)});
+  if(e-s>=min)out.push([s,e]);return out}
+const dayLbl=D=>DN[D.getDay()][0].toUpperCase()+DN[D.getDay()].slice(1)+', '+D.getDate()+' '+MG[D.getMonth()];
+let fsvc='';
+const MG=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],MN=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+const durTxt=m=>(m>=60?Math.floor(m/60)+' h':'')+(m%60?(m>=60?' ':'')+m%60+' min':'')||'0 min';
+const agRow=a=>{const p=apPrice(a);return`<button class="ag ${esc(a.status||'plan')}" data-a="${esc(a.id)}"><span class="agt"><b>${esc(a.time)}</b><small>${esc(tend(a))}</small></span><span class="agl" style="background:${bkCol(a.svc)}"></span><span class="agm"><b>${esc(a.name)}</b><small>${esc(BK[a.svc]?.[0]||'')}</small></span><span class="agr">${a.status==='odw'?'<span class="ags odw">odwołana</span>':`${p.d?`<span class="ags loy">${visitNo(a)}. wizyta −${p.d}%</span>`:''}<small>${esc(zl(p.fin))}</small>${a.status==='done'?'<span class="ags">odbyta</span>':''}`}</span></button>`};
+const gapRow=(s,e)=>`<button class="gap" data-gap="${hm(s)}"><span>${hm(s)}–${hm(e)}</span><em>wolne ${durTxt(e-s)}</em><i>Umów</i></button>`;
+function renderTerm(){
+  const td=today();
+  if(!dsel)dsel=td;
+  if(!wk)wk=monday(pd(dsel));
+  let body='';
+  if(tmode==='w'){
+    const days=[...Array(7)].map((_,i)=>addD(wk,i));
+    const l=appts.filter(a=>a.date===dsel).sort(apSort),act=l.filter(a=>a.status!=='odw'),mins=act.reduce((s,a)=>s+(+a.dur||0),0),D=pd(dsel),w=workOf(dsel),fr=freeOf(dsel),frM=fr.reduce((s,[a,b])=>s+b-a,0),cash=act.reduce((s,a)=>s+apPrice(a).fin,0);
+    const items=[...l.map(a=>[tmin(a.time),1,agRow(a)]),...fr.map(([s,e])=>[s,0,gapRow(s,e)])].sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+    const mon=days[0].getMonth()===days[6].getMonth()?MN[days[0].getMonth()]+' '+days[0].getFullYear():MN[days[0].getMonth()]+' – '+MN[days[6].getMonth()]+' '+days[6].getFullYear();
+    const info=[w?'Praca '+esc(w[0])+'–'+esc(w[1]):'Dzień wolny od pracy',act.length?act.length+' '+(act.length===1?'wizyta':act.length<5?'wizyty':'wizyt'):'',frM?'wolne '+durTxt(frM):'',cash?esc(zl(cash)):''].filter(Boolean).join(' · ');
+    body=`<div class="wkh"><b>${esc(mon)}</b><div class="row"><button class="ghost" id="wPrev" aria-label="Poprzedni tydzień">←</button><button class="ghost" id="wNow">Dziś</button><button class="ghost" id="wNext" aria-label="Następny tydzień">→</button></div></div>
+    <div class="strip">${days.map(d=>{const k=ymd(d),n=appts.filter(a=>a.date===k&&a.status!=='odw').length,wo=workOf(k),f=freeOf(k).length;return`<button class="sd${k===dsel?' on':''}${k===td?' td':''}${wo?'':' off'}" data-day="${k}" aria-label="${esc(DN[d.getDay()])} ${d.getDate()} ${MG[d.getMonth()]}, wizyt: ${n}${wo?'':', dzień wolny'}"><small>${DS[d.getDay()]}</small><b>${d.getDate()}</b><i>${n?n+' wiz.':wo?'':'wolne'}</i>${f?'<u aria-hidden="true"></u>':''}</button>`}).join('')}</div>
+    <div class="dayh"><div><h3>${esc(dayLbl(D))}${dsel===td?' <small>· dziś</small>':''}</h3><p>${info}</p></div><div class="row"><button class="ghost" id="dHrs">Godziny</button><button class="acc" id="dAdd">+ Dodaj</button></div></div>
+    ${items.length?`<div class="agl-list">${items.map(x=>x[2]).join('')}</div>`:`<div class="empty">${w?(dsel<td?'Brak wizyt tego dnia.':'Brak wolnych terminów.'):'Ten dzień masz wolny. „Godziny” pozwala ustawić pracę na ten dzień.'}</div>`}`;
+  }else if(tmode==='f'){
+    const min=fsvc?durOf(fsvc):30,days=[...Array(21)].map((_,i)=>ymd(addD(new Date(),i))),g=days.map(k=>[k,freeOf(k,min)]).filter(x=>x[1].length);
+    body=`<div class="fbar"><label class="f">Pokaż terminy dla usługi<select id="fSvc"><option value="">Dowolna (min. 30 min)</option>${Object.entries(BK).map(([k,v])=>`<option value="${k}" ${fsvc===k?'selected':''}>${esc(v[0])} · ${durTxt(durOf(k))}</option>`).join('')}</select></label><button class="ghost" id="fCopy" ${g.length?'':'disabled'}>Kopiuj listę</button></div>
+    <p class="phe" style="margin:0 0 6px">Najbliższe 3 tygodnie, wg Twoich godzin pracy. Dotknij termin, aby umówić wizytę.</p>
+    ${g.length?g.map(([k,f])=>`<h4 class="lgh">${esc(dayLbl(pd(k)))}${k===td?' · dziś':''}</h4><div class="slots">${f.map(([s,e])=>`<button class="slot" data-fd="${k}" data-ft="${hm(s)}">${hm(s)}–${hm(e)}</button>`).join('')}</div>`).join(''):'<div class="empty">Brak wolnych terminów w najbliższych 3 tygodniach.</div>'}`;
+    body+=`<textarea id="fTxt" hidden>${esc('Wolne terminy'+(fsvc?' ('+BK[fsvc][0].toLowerCase()+')':'')+':\n'+g.map(([k,f])=>{const D=pd(k);return DS[D.getDay()].toLowerCase()+' '+fmt(k).slice(0,5)+': '+f.map(([s,e])=>hm(s)+'–'+hm(e)).join(', ')}).join('\n'))}</textarea>`;
+  }else{
+    const l=appts.filter(a=>showPast?a.date<td:a.date>=td).sort(apSort);if(showPast)l.reverse();
+    const g={};l.forEach(a=>(g[a.date]=g[a.date]||[]).push(a));
+    body=`<div class="row" style="margin-bottom:6px"><button class="ghost" id="past">${showPast?'Pokaż nadchodzące':'Pokaż minione'}</button></div>${l.length?Object.entries(g).map(([d,a])=>`<h4 class="lgh">${esc(dayLbl(pd(d)))}${d===td?' · dziś':''}</h4><div class="agl-list">${a.map(agRow).join('')}</div>`).join(''):`<div class="empty">${showPast?'Brak minionych wizyt.':'Brak zaplanowanych wizyt.'}</div>`}`;
+  }
+  $('#pg2').innerHTML=`<div class="pane"><div class="tbar"><h2>Terminarz</h2><div class="row"><div class="seg"><button data-tm="w" class="${tmode==='w'?'on':''}">Dzień</button><button data-tm="f" class="${tmode==='f'?'on':''}">Wolne</button><button data-tm="l" class="${tmode==='l'?'on':''}">Lista</button></div><button class="ghost" id="setB">Ustawienia</button></div></div>${body}</div>`;
+  document.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{tmode=b.dataset.tm;renderTerm()});
+  $('#setB').onclick=setForm;
+  if($('#wPrev')){const mv=n=>{wk=addD(wk,n);dsel=ymd(addD(pd(dsel),n));renderTerm()};$('#wPrev').onclick=()=>mv(-7);$('#wNext').onclick=()=>mv(7);$('#wNow').onclick=()=>{dsel=td;wk=monday(new Date());renderTerm()}}
+  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{dsel=b.dataset.day;renderTerm()});
+  if($('#dAdd'))$('#dAdd').onclick=()=>bookForm(null,{date:dsel});
+  if($('#dHrs'))$('#dHrs').onclick=()=>dayHForm(dsel);
+  document.querySelectorAll('[data-gap]').forEach(b=>b.onclick=()=>bookForm(null,{date:dsel,time:b.dataset.gap}));
+  document.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>bookForm(null,{date:b.dataset.fd,time:b.dataset.ft,svc:fsvc||undefined}));
+  if($('#fSvc'))$('#fSvc').onchange=()=>{fsvc=$('#fSvc').value;renderTerm()};
+  if($('#fCopy'))$('#fCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#fTxt').value);toast('Skopiowano wolne terminy')}catch(e){toast('Nie udało się skopiować')}};
+  if($('#past'))$('#past').onclick=()=>{showPast=!showPast;renderTerm()};
+  document.querySelectorAll('#pg2 [data-a]').forEach(b=>b.onclick=()=>bookForm(appts.find(a=>a.id===b.dataset.a)));
+}
+async function saveSet(patch,msg){const n={...settings,...patch,id:'salon'};try{await store.set('settings','salon',n);settings=n;closeDlg();toast(msg||'Zapisano');if(page==='t')renderTerm();else renderCard()}catch(e){toast('Nie zapisano: '+(e?.message||e))}}
+function dayHForm(k){
+  const o=settings.dayH?.[k],def=hoursW()[pd(k).getDay()],w=workOf(k)||def||['09:00','17:00'],mode=o==='off'?'off':Array.isArray(o)?'own':'def';
+  openDlg(`<h2>Godziny pracy</h2><p style="margin-top:-6px;color:var(--mut)">${esc(dayLbl(pd(k)))}</p><form id="dhf">
+  <label class="ck"><input type="radio" name="dm" value="def" ${mode==='def'?'checked':''}>Jak zwykle (${def?esc(def[0])+'–'+esc(def[1]):'wolne'})</label>
+  <label class="ck"><input type="radio" name="dm" value="own" ${mode==='own'?'checked':''}>Inne godziny tego dnia</label>
+  <div class="fg" id="dhT"><label class="f">Od<input type="time" step="900" id="dhF" value="${esc(w[0])}"></label><label class="f">Do<input type="time" step="900" id="dhTo" value="${esc(w[1])}"></label></div>
+  <label class="ck"><input type="radio" name="dm" value="off" ${mode==='off'?'checked':''}>Wolne, nie pracuję</label>
+  <div class="row" style="margin-top:16px"><button class="pri" type="submit">Zapisz</button><button class="ghost" type="button" id="cx">Anuluj</button></div></form>`);
+  const sync=()=>{$('#dhT').hidden=document.querySelector('[name=dm]:checked').value!=='own'};sync();
+  document.querySelectorAll('[name=dm]').forEach(r=>r.onchange=sync);$('#cx').onclick=closeDlg;
+  $('#dhf').onsubmit=ev=>{ev.preventDefault();const m=document.querySelector('[name=dm]:checked').value,dh={...(settings.dayH||{})};
+    if(m==='def')delete dh[k];else if(m==='off')dh[k]='off';else{const f=$('#dhF').value,t=$('#dhTo').value;if(!f||!t||t<=f)return toast('Godzina końca musi być po godzinie początku');dh[k]=[f,t]}
+    saveSet({dayH:dh},'Zapisano godziny dnia')};
+}
+function setForm(){
+  const H=hoursW(),L=loyal(),order=[1,2,3,4,5,6,0];
+  openDlg(`<h2>Ustawienia terminarza</h2><form id="stf">
+  <h4 class="lgh" style="margin-top:4px">Godziny pracy w tygodniu</h4>
+  <div class="hrs">${order.map(d=>{const h=H[d];return`<div class="hr"><label class="ck"><input type="checkbox" data-hd="${d}" ${h?'checked':''}>${esc(DN[d][0].toUpperCase()+DN[d].slice(1))}</label><input type="time" step="900" aria-label="Od" data-hf="${d}" value="${esc(h?.[0]||'09:00')}"><input type="time" step="900" aria-label="Do" data-ht="${d}" value="${esc(h?.[1]||'17:00')}"></div>`}).join('')}</div>
+  <h4 class="lgh">Cennik i czas usług</h4>
+  <div class="prc">${Object.entries(BK).map(([k,v])=>`<div class="pr"><span>${esc(v[0])}</span><label>Cena (zł)<input type="number" min="0" step="1" inputmode="decimal" data-pp="${k}" value="${esc(priceOf(k))}"></label><label>Czas (min)<input type="number" min="15" step="15" data-pd="${k}" value="${esc(durOf(k))}"></label></div>`).join('')}</div>
+  <h4 class="lgh">Rabat lojalnościowy</h4>
+  <label class="ck"><input type="checkbox" id="lOn" ${L.on?'checked':''}>Włącz rabat za stałe wizyty</label>
+  <div class="fg"><label class="f">Co która wizyta<input type="number" min="2" max="30" id="lN" value="${esc(L.n)}"></label><label class="f">Rabat (%)<input type="number" min="1" max="100" id="lP" value="${esc(L.pct)}"></label></div>
+  <p class="phe">Wizyta z rabatem jest oznaczona w terminarzu i w karcie klientki, a w zakładce SMS pojawi się gotowa wiadomość z informacją o rabacie.</p>
+  <div class="row" style="margin-top:16px"><button class="pri" type="submit">Zapisz ustawienia</button><button class="ghost" type="button" id="cx">Anuluj</button></div></form>`);
+  $('#cx').onclick=closeDlg;
+  $('#stf').onsubmit=ev=>{ev.preventDefault();const hours={},prices={},durs={};
+    for(const d of order){const on=document.querySelector(`[data-hd="${d}"]`).checked,f=document.querySelector(`[data-hf="${d}"]`).value,t=document.querySelector(`[data-ht="${d}"]`).value;if(on&&(!f||!t||t<=f))return toast(DN[d]+': koniec musi być po początku');hours[d]=on?[f,t]:null}
+    document.querySelectorAll('[data-pp]').forEach(i=>prices[i.dataset.pp]=Math.max(0,+i.value||0));document.querySelectorAll('[data-pd]').forEach(i=>durs[i.dataset.pd]=Math.max(15,+i.value||BK[i.dataset.pd][1]));
+    const n=Math.round(+$('#lN').value),p=Math.round(+$('#lP').value);if(!(n>=2&&n<=30))return toast('Rabat: wpisz co która wizyta (2–30)');if(!(p>=1&&p<=100))return toast('Rabat: wpisz procent 1–100');
+    saveSet({hours,prices,durs,loyal:{on:$('#lOn').checked,n,pct:p}},'Zapisano ustawienia')};
+}
+function loyBox(c){const{n,toGo,L}=loyalState(c);if(!L.on)return'';const nx=toGo===1,tel=telOf({cid:c.id});
+  const body=nx?fillT(tpl('loyalNext'),{cid:c.id,name:nm(c),svc:'',date:today(),time:'',nr:n+1}):'';
+  return`<div class="box${nx?' loyb':''}"><h3>Rabat lojalnościowy</h3><p style="margin:0 0 6px">Wizyt: <b>${n}</b> · ${nx?`<b>następna wizyta z rabatem −${esc(L.pct)}%</b>`:`do rabatu: ${toGo} ${toGo===1?'wizyta':toGo<5?'wizyty':'wizyt'}`}</p><div class="lbar" aria-hidden="true">${[...Array(L.n)].map((_,i)=>`<i class="${i<(n%L.n)?'on':''}${i===L.n-1?' last':''}"></i>`).join('')}</div>${nx&&tel?`<a class="btn" style="margin-top:10px" href="${esc(smsHref(tel,body))}">Poinformuj SMS-em</a>`:''}</div>`}
+
+function bookForm(a,pre={}){
+  const sv0=pre.svc||'rzesy',e=a||{svc:sv0,date:pre.date||today(),time:pre.time||'10:00',dur:durOf(sv0),status:'plan',cid:pre.cid||''};
+  const cs=[...clients].sort((x,y)=>nm(x).localeCompare(nm(y),'pl'));
+  openDlg(`<h2>${a?'Wizyta':'Umów wizytę'}</h2><form id="bf">
+  <div class="fg"><label class="f">Klientka<select id="aC"><option value="">— wybierz —</option>${cs.map(c=>`<option value="${esc(c.id)}" ${e.cid===c.id?'selected':''}>${esc(nm(c))}</option>`).join('')}<option value="__new">+ Nowa klientka</option></select></label>
+  <label class="f">Usługa<select id="aS">${Object.entries(BK).map(([k,v])=>`<option value="${k}" ${e.svc===k?'selected':''}>${esc(v[0])}</option>`).join('')}</select></label></div>
+  <div class="fg" id="aNewW" hidden><label class="f">Imię i nazwisko<input id="aNew"></label><label class="f">Telefon<input id="aTel" type="tel"></label></div>
+  <div class="fg"><label class="f">Data<input id="aD" type="date" value="${esc(e.date)}" required></label><label class="f">Godzina<input id="aT" type="time" step="900" value="${esc(e.time)}" required></label><label class="f">Czas (min)<input id="aDur" type="number" min="15" step="15" value="${esc(e.dur)}"></label><label class="f">Cena (zł)<input id="aPrc" type="number" min="0" step="1" inputmode="decimal" value="${esc(e.price!=null&&e.price!==''?e.price:priceOf(e.svc))}"></label></div><p id="aPr"></p>
+  ${a?`<label class="f">Status<select id="aSt">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${e.status===k?'selected':''}>${v}</option>`).join('')}</select></label>`:''}
+  <label class="f" style="margin-top:12px">Notatka<textarea id="aN" placeholder="np. pierwsza wizyta, mapka jak ostatnio">${esc(e.note||'')}</textarea></label>
+  <p id="aW" class="b warn" hidden style="margin-top:10px"></p>
+  <div class="row" style="margin-top:16px"><button class="pri" type="submit" id="aSave">Zapisz</button><button class="ghost" type="button" id="cx">Anuluj</button>${a?'<button class="ghost" type="button" id="aCard">Karta klientki</button><button class="del" type="button" id="aDel">Usuń</button>':''}</div></form>`);
+  $('#cx').onclick=closeDlg;
+  $('#aC').onchange=()=>{$('#aNewW').hidden=$('#aC').value!=='__new'};
+  const prv=()=>{const cid=$('#aC').value,base=+$('#aPrc').value||0,x={id:e.id,cid:cid&&cid!=='__new'?cid:'',date:$('#aD').value,time:$('#aT').value,status:a?$('#aSt').value:'plan'};const nr=x.cid?visitNo(x):0,L=loyal(),dd=x.cid&&isLoyal(x)?L.pct:0;$('#aPr').innerHTML=(nr?nr+'. wizyta klientki · ':'')+(dd?`<b>rabat −${esc(dd)}%: do zapłaty ${esc(zl(base*(100-dd)/100))}</b> (zamiast ${esc(zl(base))})`:'do zapłaty '+esc(zl(base)))+(x.date&&!workOf(x.date)?' · <b>to Twój dzień wolny</b>':'')};
+  $('#aS').onchange=()=>{$('#aDur').value=durOf($('#aS').value);$('#aPrc').value=priceOf($('#aS').value);prv()};
+  ['#aC','#aD','#aT','#aPrc'].forEach(q=>$(q).addEventListener('input',prv));$('#aC').addEventListener('change',prv);if(a)$('#aSt').addEventListener('change',prv);prv();
+  let force=false;
+  if(a){$('#aCard').onclick=()=>{closeDlg();go('k');if(clients.find(c=>c.id===a.cid))select(a.cid)};$('#aDel').onclick=()=>ask('Usunąć tę wizytę z terminarza?',async()=>{await store.del('appts',a.id);toast('Wizyta usunięta')})}
+  $('#bf').onsubmit=async ev=>{ev.preventDefault();
+    let cid=$('#aC').value,c;
+    if(cid==='__new'){const n=$('#aNew').value.trim();if(!n){$('#aNew').focus();return toast('Wpisz imię klientki')}const[im,...rest]=n.split(' ');c={id:uid(),created:today(),imie:im,nazwisko:rest.join(' '),tel:$('#aTel').value.trim()};await store.saveClient(c);cid=c.id}
+    else c=clients.find(x=>x.id===cid);
+    if(!c)return toast('Wybierz klientkę');
+    const n={...e,id:e.id||uid(),cid,name:nm(c),svc:$('#aS').value,date:$('#aD').value,time:$('#aT').value,dur:+$('#aDur').value||60,note:$('#aN').value.trim(),price:+$('#aPrc').value||0,status:a?$('#aSt').value:'plan',created:e.created||new Date().toISOString()};
+    if(n.date!==e.date||n.time!==e.time){n.smsRem=''}
+    const s0=tmin(n.time),e0=s0+n.dur,clash=appts.find(x=>x.id!==n.id&&x.date===n.date&&x.status!=='odw'&&tmin(x.time)<e0&&s0<tmin(x.time)+(+x.dur||60));
+    const wh=workOf(n.date),out=!wh?'To Twój dzień wolny.':(n.time<wh[0]||hm(e0)>wh[1])?`Poza godzinami pracy (${wh[0]}–${wh[1]}).`:'';
+    if((clash||out)&&!force){force=true;const w=$('#aW');w.hidden=false;w.textContent=[clash?`Nakłada się z wizytą: ${clash.name}, ${clash.time}–${tend(clash)}.`:'',out].filter(Boolean).join(' ');$('#aSave').textContent='Zapisz mimo to';return}
+    try{await store.set('appts',n.id,n);closeDlg();toast(a?'Zapisano zmiany':'Wizyta umówiona')}catch(err){toast('Nie zapisano: '+(err?.message||err))}};
+}
+
+/* ---------- SMS ---------- */
+const TPL={
+ rem:'Dzień dobry {imie}! Przypominam o wizycie: {usluga}, {dzien} {data} o godz. {godz}. {adres} Jeśli plany się zmienią, daj znać. {salon}',
+ rzesy:'Dziękuję za wizytę! Pielęgnacja rzęs: przez 24–48 h nie mocz ich i unikaj sauny. Nie używaj olejków ani tłustych kremów przy oczach. Codziennie czesz rzęsy i myj je pianką. Śpij na plecach. Uzupełnienie za 2–3 tygodnie. {salon}',
+ kor:'Dziękuję za wizytę! Przez 24 h nie mocz rzęs, unikaj pary, sauny i tuszu. Potem codziennie nakładaj odżywkę lub olejek. Efekt utrzyma się ok. 6–8 tygodni. {salon}',
+ brwi:'Dziękuję za wizytę! Przez 24 h nie mocz brwi i nie nakładaj na nie makijażu. Potem codziennie je czesz i używaj odżywki. Efekt utrzyma się ok. 4–8 tygodni. {salon}',
+ loyal:'Dzień dobry {imie}! Twoja wizyta {dzien} {data} o godz. {godz} to Twoja {nr}. wizyta u mnie, dlatego dostajesz {rabat}% rabatu. Dziękuję, że jesteś! {salon}',
+ loyalNext:'Dzień dobry {imie}! Dziękuję za wszystkie wizyty. Następna będzie Twoją {nr}. wizytą u mnie, więc dostaniesz {rabat}% rabatu. Zapraszam! {salon}',
+ pmu:'Dziękuję za wizytę! Pielęgnacja brwi: nie drap strupków, przez ok. 10 dni unikaj sauny, basenu, słońca i makijażu brwi. Smaruj je cienko preparatem z gabinetu. Kolor rozjaśni się w trakcie gojenia. Dopigmentowanie po 4–8 tygodniach. W razie niepokojących objawów zadzwoń. {salon}'};
+const TPLN={rem:'Przypomnienie o wizycie',rzesy:'Pielęgnacja: przedłużanie rzęs',kor:'Pielęgnacja: laminacja koreańska',brwi:'Pielęgnacja: laminacja brwi',pmu:'Pielęgnacja: makijaż permanentny',loyal:'Rabat: zapowiedź przy umówionej wizycie',loyalNext:'Rabat: zaproszenie na następną wizytę'};
+const tpl=k=>settings.tpl?.[k]||TPL[k];
+const fillT=(t,a)=>{const c=clients.find(x=>x.id===a.cid)||{},d=pd(a.date);return t.replace(/\{imie\}/g,c.imie||a.name.split(' ')[0]).replace(/\{usluga\}/g,(BK[a.svc]?.[0]||'').toLowerCase()).replace(/\{dzien\}/g,DN[d.getDay()]).replace(/\{data\}/g,fmt(a.date).slice(0,5)).replace(/\{godz\}/g,a.time).replace(/\{adres\}/g,settings.adres?settings.adres+'.':'').replace(/\{salon\}/g,settings.podpis||settings.nazwa||'').replace(/\{nr\}/g,String(a.nr??visitNo(a))).replace(/\{rabat\}/g,String(loyal().pct)).replace(/ {2,}/g,' ').trim()};
+const telOf=a=>{let t=(clients.find(x=>x.id===a.cid)?.tel||'').replace(/[^\d+]/g,'');if(/^\d{9}$/.test(t))t='+48'+t;return t};
+const smsHref=(t,b)=>`sms:${t}?&body=${encodeURIComponent(b)}`;
+function smsLists(){const td=today(),t2=ymd(addD(new Date(),2)),wk7=ymd(addD(new Date(),-7));
+  return{rem:appts.filter(a=>a.status==='plan'&&a.date>=td&&a.date<=t2&&!a.smsRem).sort(apSort),
+   care:appts.filter(a=>a.status!=='odw'&&TPL[BK[a.svc]?.[2]]&&a.date<=td&&a.date>=wk7&&!a.smsCare).sort(apSort),
+   loy:appts.filter(a=>a.status==='plan'&&a.date>=td&&!a.smsLoyal&&isLoyal(a)).sort(apSort)}}
+function badge(){const{rem,care,loy}=smsLists(),n=rem.length+care.length+loy.length,b=$('#smsN');b.hidden=!n;b.textContent=n}
+function renderSms(){
+  const{rem,care,loy}=smsLists();
+  const row=(a,kind)=>{const tel=telOf(a),body=fillT(tpl(kind==='rem'?'rem':kind==='loyal'?'loyal':BK[a.svc][2]),a);return`<div class="sms" data-id="${esc(a.id)}" data-kind="${kind}"><div class="row" style="justify-content:space-between;align-items:center"><span><b>${esc(a.name)}</b> · ${esc(BK[a.svc]?.[0]||'')} · ${esc(DN[pd(a.date).getDay()])} ${esc(fmt(a.date))}, ${esc(a.time)}</span><span style="color:var(--mut)">${tel?esc(tel):'<span class="b stop">brak numeru w karcie</span>'}</span></div>
+   <textarea aria-label="Treść SMS">${esc(body)}</textarea><small style="color:var(--mut)" class="len">${body.length} znaków</small>
+   <div class="row">${tel?`<a class="btn" href="${esc(smsHref(tel,body))}">Wyślij SMS</a>`:''}<button class="ghost cp">Kopiuj treść</button><button class="ghost ok">Oznacz jako wysłany</button></div></div>`};
+  $('#pg2').innerHTML=`<div class="pane"><div class="tbar"><h2>SMS do klientek</h2></div>
+  <div class="info">Panel sam przygotowuje SMS-y: przypomnienia o wizytach na najbliższe 2 dni i zalecenia pielęgnacyjne po zabiegach z ostatniego tygodnia. „Wyślij SMS” otwiera gotową wiadomość w aplikacji Wiadomości na telefonie, a Ty tylko ją wysyłasz. Treść możesz poprawić przed wysłaniem.</div>
+  <div class="sh"><h3>Przypomnienia o wizytach</h3></div>${rem.map(a=>row(a,'rem')).join('')||'<div class="empty">Wszystkie przypomnienia wysłane.</div>'}
+  <div class="sh" style="margin-top:20px"><h3>Zalecenia po zabiegu</h3></div>${care.map(a=>row(a,'care')).join('')||'<div class="empty">Brak zaleceń do wysłania.</div>'}
+  ${loyal().on?`<div class="sh" style="margin-top:20px"><h3>Rabat przy wizycie (co ${esc(loyal().n)}. wizyta −${esc(loyal().pct)}%)</h3></div>${loy.map(a=>row(a,'loyal')).join('')||'<div class="empty">Brak umówionych wizyt z rabatem do zapowiedzenia.</div>'}`:''}
+  <details style="margin-top:24px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Dane salonu i szablony wiadomości</summary>
+   <div class="fg" style="margin-top:12px"><label class="f">Nazwa salonu<input id="sNaz" value="${esc(settings.nazwa||'')}"></label><label class="f">Adres<input id="sAdr" value="${esc(settings.adres||'')}" placeholder="ul. Przykładowa 1, Miasto"></label><label class="f">Podpis w SMS<input id="sPod" value="${esc(settings.podpis||'')}" placeholder="np. Anna, Studio Rzęs"></label></div>
+   <p style="color:var(--mut);font-size:14px">W szablonach możesz używać: {imie}, {usluga}, {dzien}, {data}, {godz}, {adres}, {salon}, {nr} (numer wizyty), {rabat} (procent rabatu).</p>
+   ${Object.keys(TPL).map(k=>`<label class="f" style="margin-top:10px">${esc(TPLN[k])}<textarea id="tp_${k}">${esc(tpl(k))}</textarea></label>`).join('')}
+   <div class="row" style="margin-top:12px"><button class="pri" id="sSave">Zapisz ustawienia</button><button class="ghost" id="sReset">Przywróć domyślne szablony</button></div></details></div>`;
+  document.querySelectorAll('.sms').forEach(el=>{const a=appts.find(x=>x.id===el.dataset.id),ta=el.querySelector('textarea'),ln=el.querySelector('a.btn'),tel=telOf(a);
+    ta.oninput=()=>{if(ln)ln.href=smsHref(tel,ta.value);el.querySelector('.len').textContent=ta.value.length+' znaków'};
+    el.querySelector('.cp').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);toast('Skopiowano')}catch(e){toast('Nie udało się skopiować')}};
+    el.querySelector('.ok').onclick=async()=>{await store.set('appts',a.id,{...a,[{rem:'smsRem',care:'smsCare',loyal:'smsLoyal'}[el.dataset.kind]]:new Date().toISOString()});toast('Oznaczono jako wysłany')}});
+  const saveS=async tp=>{const n={...settings,id:'salon',nazwa:$('#sNaz').value.trim(),adres:$('#sAdr').value.trim(),podpis:$('#sPod').value.trim(),tpl:tp};await store.set('settings','salon',n);settings=n;toast('Zapisano ustawienia');renderSms()};
+  $('#sSave').onclick=()=>{const tp={};Object.keys(TPL).forEach(k=>{const v=$('#tp_'+k).value.trim();if(v&&v!==TPL[k])tp[k]=v});saveS(tp)};
+  $('#sReset').onclick=()=>saveS({});
+}
+
+/* ---------- start ---------- */
+/* ornamenty: gilosz jak na banknotach */
+{const st=document.documentElement.style,u=v=>'url("data:image/svg+xml,'+encodeURIComponent(v)+'")';
+  let p='';const rose=(R,r,d,turns,col,op,sw)=>{let s='';for(let t=0;t<=Math.PI*2*turns;t+=0.02){const x=200+(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t),y=200+(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t);s+=(s?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return`<path d="${s}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${sw}"/>`};
+  p+=rose(150,52,95,13,'#D9A8B0',.55,.7)+rose(120,33,70,33,'#A35F6B',.35,.5)+rose(80,23,52,23,'#D9A8B0',.6,.6);
+  st.setProperty('--guil',u(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">${p}<circle cx="200" cy="200" r="190" fill="none" stroke="#A35F6B" stroke-opacity=".35" stroke-width=".8"/><circle cx="200" cy="200" r="184" fill="none" stroke="#A35F6B" stroke-opacity=".25" stroke-width=".5" stroke-dasharray="2 3"/></svg>`));
+  let w='';for(let k=0;k<6;k++){let s='';for(let x=0;x<=240;x+=2){const y=6+4.6*Math.sin((x/240)*Math.PI*4+k*.55);s+=(s?'L':'M')+x+' '+y.toFixed(2)}w+=`<path d="${s}" fill="none" stroke="${k%2?'#A35F6B':'#D9A8B0'}" stroke-width=".7" stroke-opacity=".8"/>`}
+  st.setProperty('--wave',u(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 12" preserveAspectRatio="none">${w}</svg>`))}
+
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('animate,animateTransform').forEach(a=>a.remove());
+$('#q').oninput=renderList;
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.pg));
+$('#addC').onclick=()=>{if(!store)return toast('Kartoteka jeszcze się ładuje');clientForm(null)};
+$('#list').onclick=e=>{const b=e.target.closest('.it');if(b)select(b.dataset.id)};
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeDlg()};
+document.onkeydown=e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeDlg()};
+renderCard();
+function start(s){
+  if(store)return;store=s;
+  store.subClients(l=>{clients=l;renderList();if(sel&&!cur()){sel=null;view=null}renderCard()});
+  store.sub('appts',l=>{appts=l;badge();renderList();if(page==='t')renderTerm();else if(page==='s')renderSms();else if(page==='k'&&!view&&$('#ov').hidden)renderCard()});
+  store.sub('settings',l=>{settings=l.find(x=>x.id==='salon')||{};if(page==='s'&&!document.activeElement?.closest?.('#pg2'))renderSms()});
+}
+
+/* ---------- konta i logowanie ---------- */
+const CFG=window.KK_CONFIG||{};let sb=null,me=null,isAdm=false,salon=null;
+const kodUrl=new URLSearchParams(location.search).get('kod');if(kodUrl)sessionStorage.setItem('kk-kod',kodUrl.toUpperCase());
+const back=()=>location.href.split(/[?#]/)[0];
+function authView(m,msg='',ok=false){
+  $('#auth').hidden=false;const kod=sessionStorage.getItem('kk-kod')||'';
+  const box=msg?`<p class="amsg ${ok?'ok':'err'}">${esc(msg)}</p>`:'';
+  const F={
+   cfg:`<form><h2>Brak konfiguracji</h2><p>Uzupełnij plik <b>config.js</b> adresem i kluczem z Supabase (instrukcja, krok 3).</p></form>`,
+   login:`<form id="af"><h2>Zaloguj się</h2>${kod?'<p class="amsg ok">Masz zaproszenie. Najpierw załóż konto lub zaloguj się.</p>':''}${box}<label class="f">E-mail<input id="aE" type="email" autocomplete="email" required></label><label class="f">Hasło<input id="aP" type="password" autocomplete="current-password" required></label><button class="acc" type="submit">Zaloguj</button><button class="lnk" type="button" data-v="register">Nie masz konta? Załóż je</button><button class="lnk" type="button" data-v="reset">Nie pamiętam hasła</button></form>`,
+   register:`<form id="af"><h2>Załóż konto</h2>${box}<label class="f">E-mail<input id="aE" type="email" autocomplete="email" required></label><label class="f">Hasło (min. 8 znaków)<input id="aP" type="password" minlength="8" autocomplete="new-password" required></label><label class="f">Powtórz hasło<input id="aP2" type="password" minlength="8" autocomplete="new-password" required></label><button class="acc" type="submit">Załóż konto</button><button class="lnk" type="button" data-v="login">Masz już konto? Zaloguj się</button></form>`,
+   reset:`<form id="af"><h2>Nowe hasło</h2>${box}<label class="f">E-mail<input id="aE" type="email" required></label><button class="acc" type="submit">Wyślij link do zmiany hasła</button><button class="lnk" type="button" data-v="login">Wróć do logowania</button></form>`,
+   newpass:`<form id="af"><h2>Ustaw nowe hasło</h2>${box}<label class="f">Nowe hasło (min. 8 znaków)<input id="aP" type="password" minlength="8" autocomplete="new-password" required></label><button class="acc" type="submit">Zapisz hasło</button></form>`,
+   join:`<form id="af"><h2>Załóż swój salon</h2><p style="margin:0;color:var(--mut)">Wpisz kod zaproszenia, który otrzymałaś, i nazwę salonu.</p>${box}<label class="f">Kod zaproszenia<input id="aK" value="${esc(kod)}" required style="text-transform:uppercase"></label><label class="f">Nazwa salonu<input id="aN" required></label><button class="acc" type="submit">Utwórz salon</button><button class="lnk" type="button" id="aOut">Wyloguj</button></form>`};
+  $('#acard').innerHTML=`<h1>Beauty <i style="color:#A35F6B">Files</i></h1><p class="sub">Karty klientek · by mbvbeautyy</p>${F[m]}`;
+  document.querySelectorAll('#acard [data-v]').forEach(b=>b.onclick=()=>authView(b.dataset.v));
+  if($('#aOut'))$('#aOut').onclick=logout;
+  const f=$('#af');if(!f)return;setTimeout(()=>f.querySelector('input')?.focus(),30);
+  f.onsubmit=async ev=>{ev.preventDefault();const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+    try{
+      if(m==='login'){const{error}=await sb.auth.signInWithPassword({email:$('#aE').value.trim(),password:$('#aP').value});if(error)throw error;me=(await sb.auth.getUser()).data.user;await enter()}
+      else if(m==='register'){if($('#aP').value!==$('#aP2').value)throw new Error('Hasła nie są takie same.');const{data,error}=await sb.auth.signUp({email:$('#aE').value.trim(),password:$('#aP').value,options:{emailRedirectTo:back()}});if(error)throw error;if(data.session){me=data.user;await enter()}else authView('login','Wysłaliśmy e-mail z linkiem potwierdzającym. Kliknij go, a potem zaloguj się.',true)}
+      else if(m==='reset'){const{error}=await sb.auth.resetPasswordForEmail($('#aE').value.trim(),{redirectTo:back()});if(error)throw error;authView('login','Jeśli konto istnieje, wysłaliśmy link do zmiany hasła.',true)}
+      else if(m==='newpass'){const{error}=await sb.auth.updateUser({password:$('#aP').value});if(error)throw error;me=(await sb.auth.getUser()).data.user;await enter()}
+      else if(m==='join'){const{error}=await sb.rpc('redeem_invite',{p_code:$('#aK').value,p_name:$('#aN').value});if(error)throw error;sessionStorage.removeItem('kk-kod');await enter()}
+    }catch(err){btn.disabled=false;const t=err?.message||String(err);authView(m,/Invalid login/i.test(t)?'Nieprawidłowy e-mail lub hasło.':/not confirmed/i.test(t)?'Najpierw potwierdź adres e-mail (link w skrzynce).':/registered/i.test(t)?'To konto już istnieje — zaloguj się.':t)}};
+}
+async function logout(){sessionStorage.removeItem('kk-salon');try{await sb.auth.signOut()}catch(e){}location.href=back()}
+function note(h){const n=$('#note');n.hidden=!h;n.innerHTML=h||''}
+async function enter(){
+  const[{data:adm},{data:mem,error}]=await Promise.all([sb.from('admins').select('user_id').eq('user_id',me.id),sb.from('members').select('salon_id,salons(id,name,active,paid_until)').eq('user_id',me.id)]);
+  if(error)return authView('login','Nie udało się połączyć z bazą: '+error.message);
+  isAdm=!!adm?.length;$('#navA').hidden=!isAdm;
+  let s=null;const pick=sessionStorage.getItem('kk-salon');
+  if(isAdm&&pick){const{data}=await sb.from('salons').select('id,name,active,paid_until').eq('id',pick).maybeSingle();s=data}
+  if(!s&&mem?.length)s=mem[0].salons;
+  if(!s&&!isAdm)return authView('join');
+  $('#auth').hidden=true;$('#whoT').textContent=(me.email||'')+(s?' · '+s.name:'');
+  if(!s){go('a');note('Nie masz jeszcze własnego salonu. Wygeneruj kod poniżej i załóż go.<button id="nJoin">Załóż swój salon</button>');$('#nJoin').onclick=()=>authView('join');return}
+  salon=s;if(page!=='k')go('k');note('');const own=mem?.some(m=>m.salon_id===s.id),exp=!s.active||(s.paid_until&&s.paid_until<today());
+  if(!own)note(`Tryb założyciela: przeglądasz salon „${esc(s.name)}”.<button id="nBack">Wróć do swojego panelu</button>`);
+  else if(exp)note('Abonament jest nieaktywny — dane są tylko do odczytu. Skontaktuj się z nami, aby go przedłużyć.');
+  if($('#nBack'))$('#nBack').onclick=()=>{sessionStorage.removeItem('kk-salon');location.reload()};
+  const st=sbStore(sb,s.id);try{await st.load()}catch(e){toast('Błąd wczytywania danych: '+(e.message||e))}
+  start(st);if(kodUrl)history.replaceState(null,'',back());
+}
+
+/* ---------- panel założyciela ---------- */
+async function renderAdmin(){
+  $('#pg2').innerHTML='<div class="pane"><p>Ładowanie…</p></div>';
+  const[{data:st,error},{data:inv}]=await Promise.all([sb.rpc('admin_stats'),sb.from('invites').select('*').order('created_at',{ascending:false})]);
+  if(error){$('#pg2').innerHTML=`<div class="pane"><p class="amsg err">${esc(error.message)}</p></div>`;return}
+  const S=st||[],sum=k=>S.reduce((a,x)=>a+Number(x[k]||0),0),nm2=Object.fromEntries(S.map(x=>[x.id,x.name]));
+  const link=c=>back()+'?kod='+c;
+  $('#pg2').innerHTML=`<div class="pane"><div class="tbar"><h2>Panel założyciela</h2><button class="ghost" id="aRef">Odśwież</button></div>
+  <div class="kpi"><div><b>${S.length}</b><span>salonów</span></div><div><b>${S.filter(x=>x.active).length}</b><span>aktywnych</span></div><div><b>${sum('n_clients')}</b><span>klientek łącznie</span></div><div><b>${sum('n_surveys')}</b><span>ankiet</span></div><div><b>${sum('n_appts')}</b><span>wizyt w terminarzach</span></div></div>
+  <div class="sh"><h3>Salony</h3></div>
+  ${S.length?`<div class="scroll"><table class="t"><thead><tr><th>Salon</th><th>E-mail właścicielki</th><th>Od</th><th>Klientki</th><th>Ankiety</th><th>Wizyty</th><th>Ostatnia zmiana</th><th>Abonament do</th><th>Aktywny</th><th></th></tr></thead><tbody>${S.map(x=>`<tr data-s="${esc(x.id)}"><td><b>${esc(x.name)}</b></td><td data-l="E-mail">${esc(x.owner_email||'')}</td><td data-l="Od">${esc(fmt(String(x.created_at).slice(0,10)))}</td><td data-l="Klientki">${esc(x.n_clients)}</td><td data-l="Ankiety">${esc(x.n_surveys)}</td><td data-l="Wizyty">${esc(x.n_appts)}</td><td data-l="Ostatnia zmiana">${x.last_activity?esc(fmt(String(x.last_activity).slice(0,10))):'—'}</td><td data-l="Abonament do"><input type="date" class="sPaid" value="${esc(x.paid_until||'')}" aria-label="Abonament do"></td><td data-l="Aktywny"><input type="checkbox" class="sAct" ${x.active?'checked':''} aria-label="Aktywny"></td><td><button class="ghost sOpen">Otwórz salon</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nie ma jeszcze żadnego salonu. Wygeneruj kod zaproszenia poniżej.</div>'}
+  <div class="sh" style="margin-top:28px"><h3>Kody zaproszeń</h3></div>
+  <div class="row" style="margin-bottom:14px"><input id="iNote" placeholder="Dla kogo (np. Studio Ola, Kraków)" style="flex:1 1 240px;max-width:420px"><button class="acc" id="iNew">+ Nowy kod</button></div>
+  ${(inv||[]).length?`<div class="scroll"><table class="t" style="min-width:640px"><thead><tr><th>Kod</th><th>Dla kogo</th><th>Utworzony</th><th>Status</th><th></th></tr></thead><tbody>${inv.map(i=>`<tr><td><b>${esc(i.code)}</b></td><td data-l="Dla kogo">${esc(i.note||'')}</td><td data-l="Utworzony">${esc(fmt(String(i.created_at).slice(0,10)))}</td><td data-l="Status">${i.used_by?'Wykorzystany · '+esc(nm2[i.salon_id]||'salon')+' · '+esc(fmt(String(i.used_at).slice(0,10))):'<span class="b ok">Wolny</span>'}</td><td>${i.used_by?'':`<button class="ghost iCp" data-l="${esc(link(i.code))}">Kopiuj link</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Brak kodów.</div>'}
+  <p class="info" style="margin-top:24px">Każdy kod zakłada jeden salon. Wyślij stylistce link z kodem — po założeniu konta jej salon pojawi się na liście. Odznaczenie „Aktywny” albo minięcie daty abonamentu przełącza salon w tryb tylko do odczytu. Dane klientek salonów (w tym dane o zdrowiu) otwieraj tylko, gdy stylistka prosi o pomoc — więcej w instrukcji, w części o RODO.</p></div>`;
+  $('#aRef').onclick=renderAdmin;
+  $('#iNew').onclick=async()=>{const{data,error}=await sb.rpc('admin_create_invite',{p_note:$('#iNote').value});if(error)return toast(error.message);try{await navigator.clipboard.writeText(link(data));toast('Kod '+data+' — link skopiowany')}catch(e){toast('Nowy kod: '+data)}renderAdmin()};
+  document.querySelectorAll('.iCp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.l);toast('Link skopiowany')}catch(e){toast(b.dataset.l)}});
+  document.querySelectorAll('tr[data-s]').forEach(tr=>{const id=tr.dataset.s,save=async()=>{const{error}=await sb.rpc('admin_update_salon',{p_id:id,p_active:tr.querySelector('.sAct').checked,p_paid_until:tr.querySelector('.sPaid').value||null});toast(error?error.message:'Zapisano')};
+    tr.querySelector('.sAct').onchange=save;tr.querySelector('.sPaid').onchange=save;
+    tr.querySelector('.sOpen').onclick=()=>{sessionStorage.setItem('kk-salon',id);location.href=back()}});
+}
+
+$('#logout').onclick=logout;
+(async()=>{
+  if(!window.supabase||!CFG.url||/TWOJ/.test(CFG.url+CFG.key))return authView('cfg');
+  sb=supabase.createClient(CFG.url,CFG.key);
+  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>authView('newpass'),0)});
+  const{data:{session}}=await sb.auth.getSession();
+  if(location.hash.includes('type=recovery'))return authView('newpass');
+  if(!session)return authView(sessionStorage.getItem('kk-kod')?'register':'login');
+  me=session.user;await enter();
+})();
+}
+</script>
+<script>
+/* PWA: działa offline (powłoka aplikacji) i sama pobiera nowe wersje */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='activated'&&navigator.serviceWorker.controller&&typeof toast==='function')toast('Aplikacja została zaktualizowana')})})}).catch(()=>{})})}
+</script>
+</body>
+</html>

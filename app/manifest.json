@@ -1,0 +1,16 @@
+{
+  "name": "Beauty Files by mbvbeautyy",
+  "short_name": "Beauty Files",
+  "description": "Karty klientek, ankiety, terminarz, zdjęcia przed i po oraz SMS dla stylistek rzęs i brwi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F1EF",
+  "theme_color": "#121212",
+  "lang": "pl",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

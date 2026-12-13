@@ -1,0 +1,2 @@
+-- Tu trafiają kolejne zmiany bazy danych, np. 2027-01-15_nowa-kolumna.sql
+-- Każdy plik uruchamiasz raz w Supabase: SQL Editor.
