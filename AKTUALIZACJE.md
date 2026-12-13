@@ -9,7 +9,7 @@ Ty opisujesz zmianę  →  Claude zmienia kod i testuje  →  zapis na GitHubie 
 
 ## Jak zlecić aktualizację
 
-1. Otwórz rozmowę z Claude i podaj repozytorium, np.: *„Pracujemy na repozytorium axelnnr2-lab/beauty-files”*.
+1. Otwórz rozmowę z Claude i podaj repozytorium, np.: *„Pracujemy na repozytorium axelnnr2-lab/BeautyFiles”*.
 2. Napisz, co zmienić, np. *„Dodaj usługę lifting rzęs za 180 zł”*.
 3. Claude:
    - wprowadza zmianę w plikach w folderze `app/`,
